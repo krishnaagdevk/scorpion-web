@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Download InterviewNote for Windows (.exe) — an AI-powered technical interview prep and meeting co-pilot. macOS (.dmg) and Linux coming soon."
+    />
+    <meta name="theme-color" content="#ffffff" />
+    <title>InterviewNote — AI Technical Interview &amp; Meeting Co-Pilot</title>
+    <link rel="icon" type="image/png" href="./assets/icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <script defer src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <script defer src="./app.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#downloads">Skip to downloads</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="#top" aria-label="InterviewNote home">
+          <img
+            src="./assets/icon.png"
+            alt=""
+            width="36"
+            height="36"
+            class="brand-icon"
+          />
+          <span class="brand-name">InterviewNote</span>
+          <span class="brand-badge">v1.0.0</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Primary">
+          <a href="#features">Features</a>
+          <a href="#shortcuts">Shortcuts</a>
+          <a href="#pricing" class="nav-pricing">Pricing</a>
+          <a href="#downloads" class="nav-cta">Download</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">
+              Windows 10 / 11 (.exe) · macOS &amp; Linux coming soon
+            </p>
+            <h1>
+              Your quiet AI co-pilot for technical interviews &amp; meetings.
+            </h1>
+            <p class="lead">
+              Real-time speech transcription, screen-context OCR, and structured
+              coding breakdowns in a distraction-free overlay right beside your
+              editor.
+            </p>
+
+            <div class="hero-actions" id="primary-download-wrap">
+              <a
+                id="primary-download-btn"
+                class="btn btn-primary"
+                href="#downloads"
+              >
+                <span id="primary-download-label"
+                  >Download for Windows (.exe)</span
+                >
+              </a>
+              <a class="btn btn-secondary" href="#downloads">
+                Installer &amp; Portable
+              </a>
+            </div>
+            <p class="hero-meta" id="detected-os-note">
+              Free to try for 20 minutes on Windows 10/11 (x64). macOS
+              (<code>.dmg</code>) and Linux (<code>.AppImage</code>) will be
+              available soon.
+            </p>
+          </div>
+
+          <aside class="hero-card" aria-label="InterviewNote workspace preview">
+            <div class="window-chrome">
+              <span class="dot"></span>
+              <span class="dot"></span>
+              <span class="dot"></span>
+              <span class="window-title"
+                >InterviewNote Overlay · Live Session</span
+              >
+            </div>
+            <div class="window-body">
+              <div class="mock-pill-row">
+                <span class="pill pill-green">Suggest · Alt+Shift+G</span>
+                <span class="pill pill-yellow">Notes · Alt+Shift+N</span>
+                <span class="pill pill-blue">Insights · Alt+Shift+I</span>
+              </div>
+              <div class="mock-block">
+                <p class="mock-label">Complexity &amp; Edge Cases</p>
+                <p class="mock-text">
+                  <strong>Time:</strong> O(n log n) &nbsp;·&nbsp;
+                  <strong>Space:</strong> O(n)
+                </p>
+              </div>
+              <div class="mock-block">
+                <p class="mock-label">Privacy-First Workspace</p>
+                <p class="mock-text">
+                  Screen-share window isolation, click-through pass-through
+                  mode, and OS-encrypted local API key storage.
+                </p>
+              </div>
+              <div class="mock-footer">
+                <span>Python · Java · C++ · TS · Go</span>
+                <span>Local &amp; Cloud AI</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="downloads" class="section section-warm">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">Direct Installers</p>
+            <h2>Download InterviewNote</h2>
+            <p class="section-desc">
+              Windows <code>.exe</code> installer and portable builds are ready
+              now. Native macOS (<code>.dmg</code>) and Linux
+              (<code>.AppImage</code>) builds will be available soon.
+            </p>
+          </div>
+
+          <div class="download-grid">
+            <article class="card download-card" data-os="windows">
+              <div class="card-head">
+                <h3>Windows</h3>
+                <span class="tag tag-mint">Windows 10 / 11 (x64)</span>
+              </div>
+              <p>
+                Full desktop overlay with Windows Native Speech fallback and
+                screen-capture isolation.
+              </p>
+              <div class="download-links">
+                <a
+                  class="btn btn-primary btn-block"
+                  data-artifact="win-installer"
+                  href="#downloads"
+                >
+                  Download Installer (.exe)
+                </a>
+                <a
+                  class="btn btn-dark btn-block"
+                  data-artifact="win-portable"
+                  href="#downloads"
+                >
+                  Download Portable (.exe)
+                </a>
+              </div>
+            </article>
+
+            <article class="card download-card is-coming-soon" data-os="macos">
+              <div class="card-head">
+                <h3>macOS</h3>
+                <span class="tag tag-sky">Available soon</span>
+              </div>
+              <p>
+                Native <code>.dmg</code> packages for Apple Silicon
+                (<code>arm64</code>) and Intel (<code>x64</code>) Macs will be
+                available soon.
+              </p>
+              <div class="download-links">
+                <button
+                  type="button"
+                  class="btn btn-secondary btn-block"
+                  disabled
+                >
+                  Apple Silicon (.dmg) — Available soon
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-secondary btn-block"
+                  disabled
+                >
+                  Intel Mac (.dmg) — Available soon
+                </button>
+              </div>
+            </article>
+
+            <article class="card download-card is-coming-soon" data-os="linux">
+              <div class="card-head">
+                <h3>Linux</h3>
+                <span class="tag tag-sand">Available soon</span>
+              </div>
+              <p>
+                Self-contained <code>.AppImage</code> for x86_64 Linux
+                distributions will be available soon.
+              </p>
+              <div class="download-links">
+                <button
+                  type="button"
+                  class="btn btn-secondary btn-block"
+                  disabled
+                >
+                  Linux (.AppImage) — Available soon
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="pricing" class="section">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">Pricing</p>
+            <h2>Try it free, then pick a pass</h2>
+            <p class="section-desc">
+              No account and no subscription. Install InterviewNote, buy a pass,
+              then paste the code you get into the app. Each pass works on one
+              computer.
+            </p>
+          </div>
+
+          <div class="feature-grid" id="pricing-grid">
+            <article class="card">
+              <h3>Free trial</h3>
+              <p class="price">&#8377;0</p>
+              <p>20 minutes of full access on first use</p>
+              <a class="btn btn-primary btn-block" href="#downloads"
+                >Download</a
+              >
+            </article>
+          </div>
+          <p class="hero-meta" id="pricing-status" role="status">
+            Loading plans&hellip;
+          </p>
+          <p class="hero-meta">
+            Already paid and lost your code?
+            <button type="button" class="link-btn" id="open-recover-btn">
+              Recover your code
+            </button>
+          </p>
+        </div>
+      </section>
+
+      <section id="features" class="section">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">Capabilities</p>
+            <h2>Built for focus, speed, and technical clarity</h2>
+          </div>
+
+          <div class="feature-grid">
+            <article class="card feature-card">
+              <span class="tag tag-mint">Audio</span>
+              <h3>Live Speech Transcription</h3>
+              <p>
+                Dual-channel microphone and system audio capture at 16 kHz with
+                AssemblyAI streaming or offline Windows Native Speech.
+              </p>
+            </article>
+            <article class="card feature-card">
+              <span class="tag tag-sky">Companion</span>
+              <h3>Interview Q&amp;A Window</h3>
+              <p>
+                Switch between Flashcard and Teleprompter views with pinned
+                Time/Space complexity, pitfalls, and translation across Python,
+                Java, C++, TypeScript, and Go.
+              </p>
+            </article>
+            <article class="card feature-card">
+              <span class="tag tag-yellow">Vision</span>
+              <h3>Screen Context &amp; OCR</h3>
+              <p>
+                Capture diagrams, prompts, or error logs selectively—combining
+                local OCR with multimodal AI reasoning and <code>/btw</code>
+                side-questions.
+              </p>
+            </article>
+            <article class="card feature-card">
+              <span class="tag tag-sand">Privacy</span>
+              <h3>Local-First Security</h3>
+              <p>
+                API keys are encrypted at rest via Electron
+                <code>safeStorage</code>, with optional screen-share isolation
+                and click-through pass-through mode.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="shortcuts" class="section">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">Keyboard-First</p>
+            <h2>Global shortcuts that never steal focus</h2>
+          </div>
+
+          <div class="shortcut-grid">
+            <div class="shortcut-item">
+              <kbd>Alt+Shift+G</kbd>
+              <span>Generate Suggest talking points</span>
+            </div>
+            <div class="shortcut-item">
+              <kbd>Alt+Shift+N</kbd>
+              <span>Create structured Notes</span>
+            </div>
+            <div class="shortcut-item">
+              <kbd>Alt+Shift+I</kbd>
+              <span>Extract actionable Insights</span>
+            </div>
+            <div class="shortcut-item">
+              <kbd>Alt+Shift+Q</kbd>
+              <span>Open Interview Q&amp;A Companion</span>
+            </div>
+            <div class="shortcut-item">
+              <kbd>Alt+Shift+S</kbd>
+              <span>Capture selective Screen Context</span>
+            </div>
+            <div class="shortcut-item">
+              <kbd>Alt+Shift+A</kbd>
+              <span>Ask AI on current context</span>
+            </div>
+            <div class="shortcut-item">
+              <kbd>Alt+Shift+P</kbd>
+              <span>Toggle click-through pass-through</span>
+            </div>
+            <div class="shortcut-item">
+              <kbd>Alt+Shift+D</kbd>
+              <span>Dock overlay to slim top bar</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>InterviewNote</p>
+      </div>
+    </footer>
+
+    <dialog
+      id="pass-dialog"
+      class="pass-dialog"
+      aria-labelledby="pass-dialog-title"
+    >
+      <div class="pass-dialog-head">
+        <h3 id="pass-dialog-title">Your InterviewNote Pass</h3>
+        <button
+          type="button"
+          class="dialog-close"
+          id="pass-dialog-close"
+          aria-label="Close"
+        >
+          &times;
+        </button>
+      </div>
+
+      <div id="pass-code-view" hidden>
+        <p class="dialog-desc">
+          Copy this code, go back to the InterviewNote app and paste it on the
+          lock screen, or in Settings &rarr; Pass. It works on one computer: the
+          first one that uses it.
+        </p>
+        <div class="code-box">
+          <code id="pass-code-value"></code>
+          <button type="button" class="btn btn-primary" id="copy-code-btn">
+            Copy
+          </button>
+        </div>
+        <p class="dialog-meta" id="pass-code-meta"></p>
+      </div>
+
+      <form id="pass-recover-view" hidden>
+        <p class="dialog-desc">
+          Enter your Razorpay Payment ID (starts with <code>pay_</code>) to
+          retrieve your pass code.
+        </p>
+        <div class="recover-row">
+          <input
+            type="text"
+            id="recover-payment-id"
+            placeholder="pay_..."
+            required
+            autocomplete="off"
+          />
+          <button type="submit" class="btn btn-primary" id="recover-submit-btn">
+            Find code
+          </button>
+        </div>
+        <p class="dialog-error" id="recover-error" role="alert" hidden></p>
+      </form>
+
+      <div id="pass-test-view" hidden>
+        <p class="dialog-desc" id="test-pay-desc"></p>
+        <button
+          type="button"
+          class="btn btn-primary btn-block"
+          id="test-pay-confirm"
+        >
+          Simulate successful payment
+        </button>
+      </div>
+    </dialog>
+  </body>
+</html>
