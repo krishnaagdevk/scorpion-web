@@ -6,6 +6,7 @@ const ALLOWED_PATHS = new Set([
   "/api/buy/order",
   "/api/buy/verify",
   "/api/recover",
+  "/api/razorpay/webhook",
 ]);
 
 export async function onRequest(context) {
@@ -18,7 +19,10 @@ export async function onRequest(context) {
     });
   }
 
-  const origin = (env.SCORPION_SERVER_URL || DEFAULT_SERVER).replace(/\/+$/, "");
+  const origin = (env.SCORPION_SERVER_URL || DEFAULT_SERVER).replace(
+    /\/+$/,
+    "",
+  );
   const target = `${origin}${url.pathname}${url.search}`;
   const headers = new Headers(request.headers);
   headers.delete("host");

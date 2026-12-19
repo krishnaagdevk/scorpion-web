@@ -1,0 +1,1138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="How to install, set up and use InterviewNote on Windows."
+    />
+    <meta name="theme-color" content="#ffffff" />
+    <title>User Guide — InterviewNote</title>
+    <link rel="icon" type="image/png" href="./assets/icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <style>
+      body {
+        overflow-x: clip;
+      } /* "hidden" on the body would break the sticky contents list */
+      .doc {
+        display: grid;
+        grid-template-columns: 15rem minmax(0, 1fr);
+        gap: 3rem;
+        align-items: start;
+        padding-block: 2.5rem 4rem;
+      }
+      .toc {
+        position: sticky;
+        top: 5.25rem;
+        max-height: calc(100dvh - 6rem);
+        overflow: auto;
+      }
+      .toc ol {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        counter-reset: s;
+      }
+      .toc a {
+        display: block;
+        counter-increment: s;
+        padding: 0.35rem 0.75rem;
+        border-left: 2px solid var(--color-border);
+        text-decoration: none;
+        color: var(--color-text-secondary);
+        font-size: 0.95rem;
+      }
+      .toc a::before {
+        content: counter(s) ". ";
+      }
+      .toc a:hover {
+        color: var(--color-text);
+      }
+      .toc a.is-current {
+        color: var(--color-text);
+        border-left-color: var(--color-primary);
+        background: var(--color-bg-warm);
+        font-weight: 600;
+      }
+      .doc section {
+        scroll-margin-top: 5rem;
+        padding-bottom: 2.5rem;
+        margin-bottom: 2.5rem;
+        border-bottom: 1px solid var(--color-border);
+      }
+      .doc section:focus {
+        outline: none;
+      }
+      .doc section:last-child {
+        border-bottom: 0;
+        margin-bottom: 0;
+      }
+      .doc h1 {
+        font-size: clamp(2rem, 4vw, 2.75rem);
+        margin-top: 0;
+      }
+      .doc h2 {
+        font-size: 1.6rem;
+        margin: 0 0 0.75rem;
+      }
+      .doc h3 {
+        font-size: 1.1rem;
+        margin: 1.5rem 0 0.4rem;
+      }
+      .doc li {
+        margin-bottom: 0.35rem;
+      }
+      .steps {
+        list-style: none;
+        padding: 0;
+        counter-reset: step;
+      }
+      .steps > li {
+        counter-increment: step;
+        position: relative;
+        padding-left: 2.75rem;
+        margin-bottom: 1rem;
+      }
+      .steps > li::before {
+        content: counter(step);
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1.9rem;
+        height: 1.9rem;
+        border-radius: 50%;
+        background: var(--color-mint);
+        color: var(--color-mint-text);
+        display: grid;
+        place-items: center;
+        font-weight: 600;
+      }
+      .note {
+        background: var(--color-bg-warm);
+        border-left: 4px solid var(--color-primary);
+        border-radius: 12px;
+        padding: 0.85rem 1.1rem;
+        margin: 1rem 0;
+      }
+      .note.warn {
+        border-left-color: var(--color-secondary);
+      }
+      .table-wrap {
+        overflow-x: auto;
+        border: 1px solid var(--color-border);
+        border-radius: 14px;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 0.95rem;
+      }
+      th,
+      td {
+        text-align: left;
+        vertical-align: top;
+        padding: 0.65rem 0.9rem;
+        border-bottom: 1px solid var(--color-border);
+      }
+      th {
+        background: var(--color-bg-warm);
+      }
+      tr:last-child > * {
+        border-bottom: 0;
+      }
+      td:first-child {
+        white-space: nowrap;
+      }
+      .shot {
+        margin: 1.25rem 0;
+      }
+      .shot img,
+      .shot svg {
+        display: block;
+        width: 100%;
+        height: auto;
+        border: 1px solid var(--color-border);
+        border-radius: 12px;
+      }
+      .shot figcaption {
+        margin-top: 0.4rem;
+        font-size: 0.9rem;
+        color: var(--color-text-secondary);
+      }
+      .legend {
+        columns: 14rem;
+        margin: 0.5rem 0 0;
+      }
+      .legend li {
+        break-inside: avoid;
+      }
+      .shot-pair {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+        gap: 1rem;
+        align-items: end;
+      }
+      details {
+        border: 1px solid var(--color-border);
+        border-radius: 14px;
+        padding: 0.75rem 1rem;
+        margin-bottom: 0.6rem;
+      }
+      summary {
+        cursor: pointer;
+        font-weight: 600;
+      }
+      @media (max-width: 800px) {
+        .doc {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 1rem;
+        }
+        .toc {
+          position: static;
+          max-height: none;
+        }
+        .toc ol {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 0.4rem;
+        }
+        .toc a {
+          border: 1px solid var(--color-border);
+          border-radius: var(--radius-pill);
+          font-size: 0.85rem;
+        }
+        td:first-child {
+          white-space: normal;
+        }
+      }
+      @media print {
+        .site-header,
+        .toc {
+          display: none;
+        }
+        .doc {
+          display: block;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#guide">Skip to the guide</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="./index.html" aria-label="InterviewNote home">
+          <img
+            src="./assets/icon.png"
+            alt=""
+            width="36"
+            height="36"
+            class="brand-icon"
+          />
+          <span class="brand-name">InterviewNote</span>
+          <span class="brand-badge">User guide</span>
+        </a>
+        <a class="btn btn-primary" href="./index.html#downloads">Download</a>
+      </div>
+    </header>
+
+    <div class="container doc">
+      <nav class="toc" aria-label="Contents">
+        <ol>
+          <li><a href="#start">Before you start</a></li>
+          <li><a href="#install">Install</a></li>
+          <li><a href="#pass">Trial and passes</a></li>
+          <li><a href="#setup">First-time setup</a></li>
+          <li><a href="#session">Run a session</a></li>
+          <li><a href="#qa">Q&amp;A window</a></li>
+          <li><a href="#window">Manage the window</a></li>
+          <li><a href="#shortcuts">Shortcuts</a></li>
+          <li><a href="#privacy">Privacy and fair use</a></li>
+          <li><a href="#help">Troubleshooting</a></li>
+        </ol>
+      </nav>
+
+      <main id="guide">
+        <h1>How to use InterviewNote</h1>
+        <p class="lead">
+          InterviewNote is a desktop overlay for mock interviews, coding
+          practice, study and meetings. It writes down what is said, reads
+          screenshots you take, and answers with AI.
+        </p>
+
+        <section id="start" tabindex="-1">
+          <h2>Before you start</h2>
+          <ul>
+            <li>
+              <strong>Computer:</strong> Windows 10 or 11, 64-bit. macOS and
+              Linux downloads are coming soon.
+            </li>
+            <li>
+              <strong>Internet:</strong> needed at first launch, to check for
+              updates and start your trial.
+            </li>
+            <li>
+              <strong>An AI source:</strong> the installer sets up the
+              Antigravity and OpenCode command-line tools. You can also use a
+              Gemini key, an OpenAI-compatible service, Ollama, Codex or Claude
+              Code.
+            </li>
+            <li>
+              <strong>Optional:</strong> a free AssemblyAI key for more accurate
+              live transcription.
+            </li>
+          </ul>
+          <div class="note">
+            <strong>Short version:</strong> install, sign in to an AI source,
+            press <kbd>Alt+Shift+T</kbd> to transcribe, then
+            <kbd>Alt+Shift+A</kbd> to ask.
+          </div>
+        </section>
+
+        <section id="install" tabindex="-1">
+          <h2>Install</h2>
+          <ol class="steps">
+            <li>
+              Open the <a href="./index.html#downloads">download section</a> and
+              get <code>InterviewNote-Setup.exe</code>. Brave or Chrome work
+              best; Edge may cause download problems.
+            </li>
+            <li>
+              Open the file. If you see
+              <strong>Windows protected your PC</strong>, click
+              <strong>More info</strong>, then <strong>Run anyway</strong>. Do
+              this only for a file you downloaded from this website.
+              <div class="shot-pair">
+                <figure class="shot">
+                  <svg
+                    viewBox="0 0 663 587"
+                    role="img"
+                    aria-label="Windows SmartScreen with an arrow to the More info link"
+                  >
+                    <image
+                      href="./assets/smartscreen-1.png"
+                      width="663"
+                      height="587"
+                    />
+                    <rect
+                      x="14"
+                      y="138"
+                      width="92"
+                      height="30"
+                      rx="10"
+                      fill="none"
+                      stroke="#ff2d55"
+                      stroke-width="6"
+                    />
+                    <line
+                      x1="270"
+                      y1="260"
+                      x2="108"
+                      y2="172"
+                      stroke="#ff2d55"
+                      stroke-width="7"
+                      marker-end="url(#tip1)"
+                    />
+                    <marker
+                      id="tip1"
+                      viewBox="0 0 10 10"
+                      refX="8"
+                      refY="5"
+                      markerWidth="4"
+                      markerHeight="4"
+                      orient="auto"
+                    >
+                      <path d="M0 0L10 5L0 10Z" fill="#ff2d55" />
+                    </marker>
+                    <circle
+                      cx="270"
+                      cy="260"
+                      r="26"
+                      fill="#ff2d55"
+                      stroke="#fff"
+                      stroke-width="4"
+                    />
+                    <text
+                      x="270"
+                      y="270"
+                      fill="#fff"
+                      font-size="28"
+                      font-weight="700"
+                      text-anchor="middle"
+                    >
+                      1
+                    </text>
+                  </svg>
+                  <figcaption>Click <strong>More info</strong></figcaption>
+                </figure>
+                <figure class="shot">
+                  <svg
+                    viewBox="0 0 672 614"
+                    role="img"
+                    aria-label="Windows SmartScreen with an arrow to the Run anyway button"
+                  >
+                    <image
+                      href="./assets/smartscreen-2.png"
+                      width="672"
+                      height="614"
+                    />
+                    <rect
+                      x="352"
+                      y="545"
+                      width="146"
+                      height="52"
+                      rx="10"
+                      fill="none"
+                      stroke="#ff2d55"
+                      stroke-width="6"
+                    />
+                    <line
+                      x1="270"
+                      y1="430"
+                      x2="376"
+                      y2="540"
+                      stroke="#ff2d55"
+                      stroke-width="7"
+                      marker-end="url(#tip2)"
+                    />
+                    <marker
+                      id="tip2"
+                      viewBox="0 0 10 10"
+                      refX="8"
+                      refY="5"
+                      markerWidth="4"
+                      markerHeight="4"
+                      orient="auto"
+                    >
+                      <path d="M0 0L10 5L0 10Z" fill="#ff2d55" />
+                    </marker>
+                    <circle
+                      cx="270"
+                      cy="430"
+                      r="26"
+                      fill="#ff2d55"
+                      stroke="#fff"
+                      stroke-width="4"
+                    />
+                    <text
+                      x="270"
+                      y="440"
+                      fill="#fff"
+                      font-size="28"
+                      font-weight="700"
+                      text-anchor="middle"
+                    >
+                      2
+                    </text>
+                  </svg>
+                  <figcaption>Click <strong>Run anyway</strong></figcaption>
+                </figure>
+              </div>
+            </li>
+            <li>Choose the install folder and finish the installer.</li>
+            <li>
+              A window titled <strong>InterviewNote setup</strong> installs
+              Node.js, OpenCode and the Antigravity CLI. Leave it open until it
+              finishes. If you close it, the app checks again at launch.
+            </li>
+            <li>
+              Start <strong>InterviewNote</strong> from the desktop or Start
+              menu and follow the five-step tour.
+            </li>
+          </ol>
+          <div class="note">
+            Windows may list the app as <strong>Utility Host</strong>, for
+            example in Task Manager or the installed apps list.
+          </div>
+        </section>
+
+        <section id="pass" tabindex="-1">
+          <h2>Trial and passes</h2>
+          <p>
+            You get <strong>20 minutes of full access</strong> on first use. It
+            ends on time, even during a session. After that you need a pass.
+            There is no account and no subscription.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Pass</th>
+                  <th scope="col">Lasts</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>1 day</td>
+                  <td>24 hours from payment</td>
+                </tr>
+                <tr>
+                  <td>1 week</td>
+                  <td>7 days from payment</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Buy and unlock</h3>
+          <ol class="steps">
+            <li>
+              Open <a href="./index.html#pricing">Pricing</a> (or press
+              <strong>Buy a pass</strong> in the app), pick a pass and pay.
+            </li>
+            <li>
+              Copy the code shown, and save the
+              <strong>Payment ID</strong> (starts with <code>pay_</code>).
+            </li>
+            <li>
+              Paste the code on the app's lock screen, or in
+              <strong>Settings → Pass</strong>, and unlock.
+            </li>
+          </ol>
+          <figure class="shot">
+            <a
+              href="./assets/guide/pass-screen.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                src="./assets/guide/pass-screen.png"
+                alt="Unlock screen with arrows to Buy a pass, the code box and Unlock"
+                width="1024"
+                height="664"
+                loading="lazy"
+            /></a>
+            <figcaption>The unlock screen</figcaption>
+            <ol class="legend">
+              <li><strong>Buy a pass</strong> opens the pricing page.</li>
+              <li>Paste your pass code.</li>
+              <li>Press <strong>Unlock</strong>.</li>
+            </ol>
+          </figure>
+          <ul>
+            <li>
+              A code works on <strong>one computer</strong>: the first one that
+              uses it.
+            </li>
+            <li>
+              A new pass added while time is left starts when the current one
+              ends.
+            </li>
+            <li>
+              The app warns you about an hour before a pass ends, and again at
+              10 minutes.
+            </li>
+            <li>An unexpired pass keeps working offline.</li>
+            <li>
+              <strong>Lost code?</strong> Use
+              <a href="./index.html#pricing">Recover your code</a> with your
+              Payment ID.
+            </li>
+          </ul>
+        </section>
+
+        <section id="setup" tabindex="-1">
+          <h2>First-time setup</h2>
+          <p>
+            Open <strong>Settings</strong> (gear icon). Press
+            <strong>Save Settings</strong> after making changes.
+          </p>
+
+          <h3>1. Choose an AI provider (AI Models tab)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Provider</th>
+                  <th scope="col">What to do</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Auto (default)</td>
+                  <td>
+                    Picks the fastest working Antigravity or OpenCode model and
+                    moves to another if it fails.
+                  </td>
+                </tr>
+                <tr>
+                  <td>Antigravity</td>
+                  <td>
+                    Run <code>agy</code> once in a terminal and sign in. No API
+                    key needed.
+                  </td>
+                </tr>
+                <tr>
+                  <td>OpenCode</td>
+                  <td>
+                    Press <strong>Sync</strong>, then pick a model. Turn on
+                    <strong>Free only</strong> to list free models.
+                  </td>
+                </tr>
+                <tr>
+                  <td>Gemini</td>
+                  <td>Paste one or more API keys, separated by commas.</td>
+                </tr>
+                <tr>
+                  <td>OpenAI-compatible</td>
+                  <td>
+                    Enter the base URL, model name and API key (optional for
+                    local servers).
+                  </td>
+                </tr>
+                <tr>
+                  <td>Ollama</td>
+                  <td>
+                    Start Ollama, keep the URL
+                    <code>http://localhost:11434</code>, and fetch your models.
+                  </td>
+                </tr>
+                <tr>
+                  <td>Codex / Claude Code</td>
+                  <td>
+                    Install and sign in to that tool first, then select it.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            Also set your <strong>Programming Language</strong> here (Python,
+            Java, JavaScript, TypeScript, C++, Go, Rust, C# or Kotlin).
+          </p>
+
+          <figure class="shot">
+            <a
+              href="./assets/guide/settings-ai.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                src="./assets/guide/settings-ai.png"
+                alt="AI Models tab with arrows to provider, programming language and Save Settings"
+                width="1274"
+                height="890"
+                loading="lazy"
+            /></a>
+            <figcaption>Settings → AI Models</figcaption>
+            <ol class="legend">
+              <li>Choose the AI provider.</li>
+              <li>Choose your programming language.</li>
+              <li>Press <strong>Save Settings</strong>.</li>
+            </ol>
+          </figure>
+          <h3>2. Set up speech (Audio &amp; Speech tab)</h3>
+          <p>
+            Get a key from the
+            <a href="https://www.assemblyai.com/dashboard/api-keys"
+              >AssemblyAI API Keys page</a
+            >, paste it in, choose the English or multilingual model, and save.
+            Without a key, Windows built-in speech is used, which is less
+            accurate.
+          </p>
+
+          <figure class="shot">
+            <a
+              href="./assets/guide/settings-audio.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                src="./assets/guide/settings-audio.png"
+                alt="Audio and Speech tab with arrows to the API key, speech model and Save Settings"
+                width="1274"
+                height="890"
+                loading="lazy"
+            /></a>
+            <figcaption>Settings → Audio &amp; Speech</figcaption>
+            <ol class="legend">
+              <li>Paste your AssemblyAI key.</li>
+              <li>Choose the speech model.</li>
+              <li>Press <strong>Save Settings</strong>.</li>
+            </ol>
+          </figure>
+          <h3>3. Add your background (Profile &amp; Keys tab, optional)</h3>
+          <p>Answers are better when the app knows you:</p>
+          <ul>
+            <li>
+              Your resume or background, the job description and company notes.
+            </li>
+            <li>
+              Project notes (up to 12,000 characters; put the overview first, as
+              Suggest reads the first 4,000).
+            </li>
+            <li>
+              <strong>My Questions &amp; Answers:</strong> your own approved
+              answers. You can paste many as <code>Q:</code> and
+              <code>A:</code> lines.
+            </li>
+          </ul>
+
+          <figure class="shot">
+            <a
+              href="./assets/guide/settings-profile.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                src="./assets/guide/settings-profile.png"
+                alt="Profile and Keys tab with arrows to the profile fields"
+                width="1274"
+                height="890"
+                loading="lazy"
+            /></a>
+            <figcaption>Settings → Profile &amp; Keys</figcaption>
+            <ol class="legend">
+              <li>Resume or background.</li>
+              <li>Job description.</li>
+              <li>Company information.</li>
+              <li>Project notes.</li>
+              <li>Your own questions and answers.</li>
+            </ol>
+          </figure>
+          <h3>4. Run the checks</h3>
+          <p>
+            Press <strong>Checks</strong> on the toolbar to confirm your AI
+            tool, audio and screen settings are ready.
+          </p>
+        </section>
+
+        <section id="session" tabindex="-1">
+          <h2>Run a session</h2>
+          <figure class="shot">
+            <a
+              href="./assets/guide/app-toolbar.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                src="./assets/guide/app-toolbar.png"
+                alt="Main toolbar with numbered arrows on each action button"
+                width="1274"
+                height="300"
+                loading="lazy"
+            /></a>
+            <figcaption>The main toolbar</figcaption>
+            <ol class="legend">
+              <li>Start or stop transcription.</li>
+              <li>
+                Listen to your microphone (the speaker icon beside it is Host
+                sound).
+              </li>
+              <li>Screenshot.</li>
+              <li>Ask AI.</li>
+              <li>Screen AI.</li>
+              <li>Suggest.</li>
+              <li>Notes.</li>
+              <li>Insights.</li>
+              <li>Clear Chat.</li>
+              <li>Settings.</li>
+            </ol>
+          </figure>
+          <ol class="steps">
+            <li>
+              Choose what to listen to: <strong>Host</strong> (your computer's
+              sound), <strong>Mic</strong> (your voice), or both.
+            </li>
+            <li>
+              Press <kbd>Alt+Shift+T</kbd> to start transcription. Text appears
+              in the Transcription Monitor.
+            </li>
+            <li>Ask for help with one of the actions below.</li>
+            <li>Press <kbd>Alt+Shift+T</kbd> again to stop.</li>
+          </ol>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Action</th>
+                  <th scope="col">Uses</th>
+                  <th scope="col">Gives you</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Ask AI</td>
+                  <td>Enabled transcript, screenshots and chat</td>
+                  <td>A full answer</td>
+                </tr>
+                <tr>
+                  <td>Screenshot</td>
+                  <td>Your screen right now</td>
+                  <td>Adds it to the chat and answers it</td>
+                </tr>
+                <tr>
+                  <td>Screen AI</td>
+                  <td>Enabled screenshots only</td>
+                  <td>One analysis of all of them</td>
+                </tr>
+                <tr>
+                  <td>Suggest</td>
+                  <td>Transcript only</td>
+                  <td>What to say next</td>
+                </tr>
+                <tr>
+                  <td>Notes</td>
+                  <td>Enabled items</td>
+                  <td>Structured notes</td>
+                </tr>
+                <tr>
+                  <td>Insights</td>
+                  <td>Enabled items</td>
+                  <td>Key takeaways and follow-ups</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Type a question</h3>
+          <figure class="shot">
+            <a href="./assets/guide/app-chat.png" target="_blank" rel="noopener"
+              ><img
+                src="./assets/guide/app-chat.png"
+                alt="Main window with arrows to the question box, Use Screen and Ask"
+                width="1274"
+                height="790"
+                loading="lazy"
+            /></a>
+            <figcaption>The question box</figcaption>
+            <ol class="legend">
+              <li>Type your question here.</li>
+              <li><strong>Use Screen</strong> on or off.</li>
+              <li>Send it.</li>
+            </ol>
+          </figure>
+          <ul>
+            <li>Type in the box at the bottom and press <kbd>Enter</kbd>.</li>
+            <li>
+              Turn on <strong>Use Screen</strong> to capture one fresh
+              screenshot and answer with it.
+            </li>
+            <li>
+              Start with <code>/btw</code> for a quick side question that runs
+              alongside the main answer.
+            </li>
+          </ul>
+
+          <h3>Control what the AI sees</h3>
+          <p>
+            Use the <strong>− / +</strong> button on a message or screenshot to
+            leave it out or bring it back. For a long question, capture each
+            part, then press <strong>Screen AI</strong>.
+            <strong>Clear Chat</strong> starts fresh.
+          </p>
+
+          <h3>Modes</h3>
+          <ul>
+            <li>
+              <strong>Auto Copilot</strong> (on by default): answers when it
+              hears a question. Turn it off to answer only when you ask.
+            </li>
+            <li>
+              <strong>OA Mode</strong>: code-first answers for practice coding
+              problems, multiple-choice and SQL questions.
+            </li>
+          </ul>
+          <figure class="shot">
+            <a
+              href="./assets/guide/app-modes.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                src="./assets/guide/app-modes.png"
+                alt="Top bar with numbered arrows on the mode buttons"
+                width="1274"
+                height="300"
+                loading="lazy"
+            /></a>
+            <figcaption>The top bar</figcaption>
+            <ol class="legend">
+              <li>Auto Copilot.</li>
+              <li>OA Mode.</li>
+              <li>Q&amp;A Panel.</li>
+              <li>Checks.</li>
+              <li>Ghost (click-through).</li>
+              <li>AI provider.</li>
+              <li>Close the app.</li>
+            </ol>
+          </figure>
+        </section>
+
+        <section id="qa" tabindex="-1">
+          <h2>Q&amp;A window</h2>
+          <p>
+            Press <kbd>Alt+Shift+Q</kbd> for a separate window that collects
+            every question and answer. The <strong>Q&amp;A Panel</strong> button
+            shows the same view inside the main window.
+          </p>
+          <ul>
+            <li>
+              Filter by <strong>All</strong>, <strong>Code &amp; OA</strong> or
+              <strong>Interviewer Qs</strong>, and search your answers.
+            </li>
+            <li>
+              Switch between <strong>Flashcard</strong> (quick reading) and
+              <strong>Full Teleprompter</strong> (long form).
+            </li>
+            <li>
+              Code answers show time complexity, space complexity and pitfalls
+              at the top.
+            </li>
+            <li>
+              Translate a solution into Python, Java, C++, TypeScript or Go.
+            </li>
+            <li>
+              Ask a follow-up in the box, or use the suggested question chips.
+            </li>
+            <li>
+              Export the session to a Markdown file. Cleared items can be
+              recalled.
+            </li>
+          </ul>
+          <figure class="shot">
+            <a
+              href="./assets/guide/qa-window.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                src="./assets/guide/qa-window.png"
+                alt="Q and A window with arrows to search, filters, view mode, export and the question box"
+                width="974"
+                height="664"
+                loading="lazy"
+            /></a>
+            <figcaption>The Q&amp;A window, with a sample answer</figcaption>
+            <ol class="legend">
+              <li>Search.</li>
+              <li>Filters.</li>
+              <li>Switch Flashcard or Teleprompter view.</li>
+              <li>Export to Markdown.</li>
+              <li>Ask a follow-up.</li>
+            </ol>
+          </figure>
+        </section>
+
+        <section id="window" tabindex="-1">
+          <h2>Manage the window</h2>
+          <ul>
+            <li><strong>Move:</strong> <kbd>Alt+Shift</kbd> + an arrow key.</li>
+            <li>
+              <strong>Resize:</strong> <kbd>Alt+Shift+1</kbd> (smallest) to
+              <kbd>Alt+Shift+4</kbd> (+75%).
+            </li>
+            <li>
+              <strong>Dock:</strong> <kbd>Alt+Shift+D</kbd> makes a slim bar at
+              the top of the screen.
+            </li>
+            <li>
+              <strong>Click-through (Ghost):</strong>
+              <kbd>Alt+Shift+P</kbd> lets clicks and typing reach the app
+              underneath. Press it again to use InterviewNote.
+            </li>
+            <li><strong>Opacity:</strong> set 1/10 to 10/10 in Settings.</li>
+            <li><strong>Pin:</strong> keeps the window on top.</li>
+          </ul>
+          <div class="note warn">
+            <strong><kbd>Esc</kbd> closes the app</strong> when the main window
+            has focus. To get it out of the way, use
+            <kbd>Alt+Shift+W</kbd> (main window) or <kbd>Alt+Shift+V</kbd> (all
+            windows) instead.
+          </div>
+        </section>
+
+        <section id="shortcuts" tabindex="-1">
+          <h2>Shortcuts</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Keys</th>
+                  <th scope="col">What it does</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><kbd>Alt+Shift+T</kbd></td>
+                  <td>Start or stop transcription</td>
+                </tr>
+                <tr>
+                  <td><kbd>Alt+Shift+A</kbd></td>
+                  <td>Ask AI</td>
+                </tr>
+                <tr>
+                  <td><kbd>Alt+Shift+G</kbd></td>
+                  <td>Suggest</td>
+                </tr>
+                <tr>
+                  <td><kbd>Alt+Shift+N</kbd></td>
+                  <td>Notes</td>
+                </tr>
+                <tr>
+                  <td><kbd>Alt+Shift+I</kbd></td>
+                  <td>Insights</td>
+                </tr>
+                <tr>
+                  <td><kbd>Alt+Shift+S</kbd></td>
+                  <td>Screenshot</td>
+                </tr>
+                <tr>
+                  <td><kbd>Alt+Shift+E</kbd></td>
+                  <td>Screen AI</td>
+                </tr>
+                <tr>
+                  <td><kbd>Alt+Shift+C</kbd></td>
+                  <td>Clear chat, screenshots and AI history</td>
+                </tr>
+                <tr>
+                  <td><kbd>Alt+Shift+Q</kbd></td>
+                  <td>Open or close the Q&amp;A window</td>
+                </tr>
+                <tr>
+                  <td><kbd>Alt+Shift+P</kbd></td>
+                  <td>Click-through on or off</td>
+                </tr>
+                <tr>
+                  <td><kbd>Alt+Shift+D</kbd></td>
+                  <td>Dock to top</td>
+                </tr>
+                <tr>
+                  <td><kbd>Alt+Shift+M</kbd></td>
+                  <td>Change pointer mode</td>
+                </tr>
+                <tr>
+                  <td><kbd>Alt+Shift+H</kbd></td>
+                  <td>Toggle privacy opacity</td>
+                </tr>
+                <tr>
+                  <td><kbd>Alt+Shift+W</kbd></td>
+                  <td>Hide or show the main window</td>
+                </tr>
+                <tr>
+                  <td><kbd>Alt+Shift+V</kbd></td>
+                  <td>Hide or restore all windows</td>
+                </tr>
+                <tr>
+                  <td><kbd>Alt+Shift+X</kbd></td>
+                  <td>Quick hide</td>
+                </tr>
+                <tr>
+                  <td><kbd>Alt+Shift+Arrows</kbd></td>
+                  <td>Move the window</td>
+                </tr>
+                <tr>
+                  <td><kbd>Alt+Shift+1…4</kbd></td>
+                  <td>Size presets</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="privacy" tabindex="-1">
+          <h2>Privacy and fair use</h2>
+          <ul>
+            <li>API keys saved in Settings are encrypted on your computer.</li>
+            <li>
+              Cloud AI and AssemblyAI receive what you send them: audio, text or
+              screenshots. Use Ollama with Windows speech to keep that
+              processing on your computer.
+            </li>
+            <li>
+              Turn on
+              <strong>Erase Q&amp;A history when the app closes</strong>
+              (Settings) if you don't want it kept.
+            </li>
+            <li>
+              Screen-capture protection can keep your notes out of a shared
+              presentation, but not every recording tool respects it.
+            </li>
+            <li>The mobile companion is off by default.</li>
+          </ul>
+        </section>
+
+        <section id="help" tabindex="-1">
+          <h2>Troubleshooting</h2>
+          <details>
+            <summary>No AI answer</summary>
+            <p>
+              Press <strong>Checks</strong>. Confirm you are signed in to the
+              selected provider (for Antigravity, run <code>agy</code> once), or
+              switch the provider on the toolbar.
+            </p>
+          </details>
+          <details>
+            <summary>No transcript</summary>
+            <p>
+              Check that Host or Mic is selected. In Windows, open
+              <strong>Settings → Privacy &amp; security → Microphone</strong>
+              and allow access, and check your sound output device.
+            </p>
+          </details>
+          <details>
+            <summary>I can't click on the window</summary>
+            <p>Click-through is probably on. Press <kbd>Alt+Shift+P</kbd>.</p>
+          </details>
+          <details>
+            <summary>The window disappeared</summary>
+            <p>
+              Press <kbd>Alt+Shift+V</kbd> or <kbd>Alt+Shift+W</kbd>. If nothing
+              happens, start the app again.
+            </p>
+          </details>
+          <details>
+            <summary>The app says a pass is required</summary>
+            <p>
+              Your trial or pass has ended.
+              <a href="./index.html#pricing">Buy a pass</a> and paste the code.
+            </p>
+          </details>
+          <details>
+            <summary>Locked because of the clock</summary>
+            <p>
+              The computer's clock was moved back. Set the correct date and
+              time.
+            </p>
+          </details>
+          <details>
+            <summary>Update Required, or stuck checking for updates</summary>
+            <p>
+              Connect to the internet. If an update is required, install the new
+              version from the download link, or press
+              <strong>Check again</strong>.
+            </p>
+          </details>
+        </section>
+      </main>
+    </div>
+
+    <footer class="site-footer">
+      <div class="container footer-inner"><p>InterviewNote</p></div>
+    </footer>
+
+    <script>
+      // Highlight the current section in browsers without scroll-target-group, and expose it to screen readers.
+      const links = document.querySelectorAll(".toc a");
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries
+            .filter((e) => e.isIntersecting)
+            .forEach(({ target }) => {
+              links.forEach((a) => {
+                const on = a.hash === "#" + target.id;
+                a.classList.toggle(
+                  "is-current",
+                  on && !CSS.supports("scroll-target-group: auto"),
+                );
+                a.setAttribute("aria-current", on);
+              });
+            });
+        },
+        { rootMargin: "-20% 0px -70% 0px" },
+      );
+      document
+        .querySelectorAll("main section")
+        .forEach((s) => observer.observe(s));
+    </script>
+  </body>
+</html>

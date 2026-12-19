@@ -42,7 +42,7 @@ function markPlatform() {
   if (!detected || !osNote) return;
   if (detected.os === "windows") {
     osNote.textContent =
-      "Detected Windows — click above for the .exe installer, or pick Portable (.exe) below.";
+      "Detected Windows — click above or below to download InterviewNote-Setup.exe.";
   } else {
     osNote.textContent = `Detected ${detected.os.toUpperCase()} — ${detected.os === "macos" ? "macOS (.dmg)" : "Linux (.AppImage)"} will be available soon. Windows (.exe) builds are ready below.`;
   }
@@ -64,6 +64,21 @@ function wireDownloadLinks(links) {
   if (primary) document.getElementById("primary-download-btn").href = primary;
 }
 
+const navToggle = document.getElementById("nav-toggle");
+const primaryNav = document.getElementById("primary-nav");
+if (navToggle && primaryNav) {
+  navToggle.addEventListener("click", () => {
+    const open = primaryNav.classList.toggle("is-open");
+    navToggle.setAttribute("aria-expanded", String(open));
+  });
+  primaryNav.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      primaryNav.classList.remove("is-open");
+      navToggle.setAttribute("aria-expanded", "false");
+    });
+  });
+}
+
 markPlatform();
 
 const dialog = document.getElementById("pass-dialog");
@@ -76,6 +91,41 @@ const codeMeta = document.getElementById("pass-code-meta");
 const copyBtn = document.getElementById("copy-code-btn");
 const recoverError = document.getElementById("recover-error");
 
+// This browser remembers the last pass and any checkout it started, so a closed tab or a code that was
+// never copied costs nothing. Storage can be blocked; buying must work without it.
+const LAST_PASS = "interviewnote.lastPass";
+const OPEN_ORDERS = "interviewnote.openOrders";
+const OPEN_ORDER_MS = 24 * 60 * 60 * 1000;
+const lastPassNote = document.getElementById("last-pass-note");
+
+function recall(key) {
+  try {
+    return JSON.parse(localStorage.getItem(key));
+  } catch (_) {
+    return null;
+  }
+}
+
+function remember(key, value) {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+  } catch (_) {
+    /* private mode */
+  }
+}
+
+const openOrders = () =>
+  (recall(OPEN_ORDERS) || []).filter((o) => Date.now() - o.at < OPEN_ORDER_MS);
+
+const rememberOrder = (id) =>
+  remember(OPEN_ORDERS, [...openOrders(), { id, at: Date.now() }].slice(-3));
+
+const forgetOrder = (id) =>
+  remember(
+    OPEN_ORDERS,
+    openOrders().filter((o) => o.id !== id),
+  );
+
 function openDialogView(view, title) {
   dialogTitle.textContent = title;
   codeView.hidden = view !== "code";
@@ -86,10 +136,14 @@ function openDialogView(view, title) {
 }
 
 function showPassCode({ code, expiresAt, paymentId }) {
+  remember(LAST_PASS, { code, expiresAt, paymentId });
+  lastPassNote.hidden = false;
   codeValue.textContent = code;
   const expiry = expiresAt ? new Date(expiresAt).toLocaleString() : "";
   codeMeta.textContent = [
-    expiry ? `Valid until ${expiry}` : "",
+    expiry
+      ? `${expiresAt > Date.now() ? "Valid until" : "Ended on"} ${expiry}`
+      : "",
     paymentId
       ? `Payment ID: ${paymentId} (save this to recover your code)`
       : "",
@@ -129,6 +183,33 @@ async function postApi(path, payload) {
   return data;
 }
 
+document
+  .getElementById("last-pass-btn")
+  ?.addEventListener("click", async () => {
+    const pass = recall(LAST_PASS);
+    if (!pass) return;
+    // Ask again: the end date moves when the code is added after a running pass.
+    showPassCode(
+      await postApi("/api/recover", { payment_id: pass.paymentId }).catch(
+        () => pass,
+      ),
+    );
+  });
+
+// Paid, but the tab was closed before the code appeared: show it on the next visit.
+async function resumeOrders() {
+  lastPassNote.hidden = !recall(LAST_PASS);
+  for (const { id } of openOrders()) {
+    try {
+      const pass = await postApi("/api/recover", { order_id: id });
+      forgetOrder(id);
+      showPassCode(pass);
+    } catch (_) {
+      /* not paid, or not confirmed yet */
+    }
+  }
+}
+
 recoverView?.addEventListener("submit", async (e) => {
   e.preventDefault();
   recoverError.hidden = true;
@@ -155,6 +236,7 @@ async function startCheckout(planId, button) {
 
   try {
     const order = await postApi("/api/buy/order", { plan: planId });
+    rememberOrder(order.orderId);
 
     if (order.mode === "test") {
       document.getElementById("test-pay-desc").textContent =
@@ -167,6 +249,7 @@ async function startCheckout(planId, button) {
             test: true,
             order: order.orderId,
           });
+          forgetOrder(order.orderId);
           showPassCode(verified);
         } catch (err) {
           status.textContent = err.message;
@@ -198,6 +281,7 @@ async function startCheckout(planId, button) {
         try {
           const verified = await postApi("/api/buy/verify", response);
           status.textContent = "";
+          forgetOrder(order.orderId);
           showPassCode(verified);
         } catch (err) {
           status.textContent = err.message;
@@ -269,3 +353,4 @@ async function loadFromServer() {
 }
 
 loadFromServer();
+resumeOrders();

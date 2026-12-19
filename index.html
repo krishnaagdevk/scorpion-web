@@ -37,9 +37,23 @@
           <span class="brand-badge">v1.0.0</span>
         </a>
 
-        <nav class="site-nav" aria-label="Primary">
+        <button
+          type="button"
+          class="nav-toggle"
+          id="nav-toggle"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+          aria-label="Toggle navigation menu"
+        >
+          <span class="nav-toggle-bar"></span>
+          <span class="nav-toggle-bar"></span>
+          <span class="nav-toggle-bar"></span>
+        </button>
+
+        <nav class="site-nav" id="primary-nav" aria-label="Primary">
           <a href="#features">Features</a>
           <a href="#shortcuts">Shortcuts</a>
+          <a href="./guide.html">Guide</a>
           <a href="#pricing" class="nav-pricing">Pricing</a>
           <a href="#downloads" class="nav-cta">Download</a>
         </nav>
@@ -72,9 +86,7 @@
                   >Download for Windows (.exe)</span
                 >
               </a>
-              <a class="btn btn-secondary" href="#downloads">
-                Installer &amp; Portable
-              </a>
+              <a class="btn btn-secondary" href="#downloads"> All platforms </a>
             </div>
             <p class="hero-meta" id="detected-os-note">
               Free to try for 20 minutes on Windows 10/11 (x64). macOS
@@ -127,9 +139,14 @@
             <p class="eyebrow">Direct Installers</p>
             <h2>Download InterviewNote</h2>
             <p class="section-desc">
-              Windows <code>.exe</code> installer and portable builds are ready
-              now. Native macOS (<code>.dmg</code>) and Linux
-              (<code>.AppImage</code>) builds will be available soon.
+              Windows <code>.exe</code> installer is ready now. Native macOS
+              (<code>.dmg</code>) and Linux (<code>.AppImage</code>) builds will
+              be available soon.
+            </p>
+            <p class="section-desc" style="margin-top: 0.5rem">
+              <strong>Recommended browsers to download:</strong> Brave or Google
+              Chrome. You may encounter issues when downloading from Microsoft
+              Edge.
             </p>
           </div>
 
@@ -150,13 +167,6 @@
                   href="#downloads"
                 >
                   Download Installer (.exe)
-                </a>
-                <a
-                  class="btn btn-dark btn-block"
-                  data-artifact="win-portable"
-                  href="#downloads"
-                >
-                  Download Portable (.exe)
                 </a>
               </div>
             </article>
@@ -209,6 +219,55 @@
               </div>
             </article>
           </div>
+
+          <aside
+            class="smartscreen-note"
+            aria-label="Windows SmartScreen installation note"
+          >
+            <div class="smartscreen-head">
+              <span class="tag tag-yellow">Windows tip</span>
+              <p>
+                If Windows shows
+                <strong>&ldquo;Windows protected your PC&rdquo;</strong> when
+                opening the <code>.exe</code>, follow these two steps:
+              </p>
+            </div>
+            <div class="smartscreen-steps">
+              <figure class="smartscreen-step">
+                <figcaption>
+                  <strong>1.</strong> Click <strong>More info</strong>
+                </figcaption>
+                <div class="smartscreen-shot">
+                  <img
+                    src="./assets/smartscreen-1.png"
+                    alt="Windows SmartScreen prompt showing the More info link"
+                    loading="lazy"
+                  />
+                  <span
+                    class="shot-callout shot-callout-more"
+                    aria-hidden="true"
+                    >More info &larr;</span
+                  >
+                </div>
+              </figure>
+              <div class="smartscreen-arrow" aria-hidden="true">&rarr;</div>
+              <figure class="smartscreen-step">
+                <figcaption>
+                  <strong>2.</strong> Click <strong>Run anyway</strong>
+                </figcaption>
+                <div class="smartscreen-shot">
+                  <img
+                    src="./assets/smartscreen-2.png"
+                    alt="Windows SmartScreen prompt showing the Run anyway button"
+                    loading="lazy"
+                  />
+                  <span class="shot-callout shot-callout-run" aria-hidden="true"
+                    >&darr; Run anyway</span
+                  >
+                </div>
+              </figure>
+            </div>
+          </aside>
         </div>
       </section>
 
@@ -236,6 +295,12 @@
           </div>
           <p class="hero-meta" id="pricing-status" role="status">
             Loading plans&hellip;
+          </p>
+          <p class="hero-meta" id="last-pass-note" hidden>
+            Bought a pass in this browser?
+            <button type="button" class="link-btn" id="last-pass-btn">
+              Show my last code
+            </button>
           </p>
           <p class="hero-meta">
             Already paid and lost your code?
@@ -365,7 +430,8 @@
         <p class="dialog-desc">
           Copy this code, go back to the InterviewNote app and paste it on the
           lock screen, or in Settings &rarr; Pass. It works on one computer: the
-          first one that uses it.
+          first one that uses it. If that computer still has a pass running,
+          this one starts the moment it ends.
         </p>
         <div class="code-box">
           <code id="pass-code-value"></code>
@@ -374,6 +440,10 @@
           </button>
         </div>
         <p class="dialog-meta" id="pass-code-meta"></p>
+        <p class="dialog-meta">
+          Save this code or take a screenshot. You can also see it again on this
+          website, in this browser.
+        </p>
       </div>
 
       <form id="pass-recover-view" hidden>
