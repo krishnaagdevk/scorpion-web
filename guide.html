@@ -17,211 +17,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./styles.css" />
-    <style>
-      body {
-        overflow-x: clip;
-      } /* "hidden" on the body would break the sticky contents list */
-      .doc {
-        display: grid;
-        grid-template-columns: 15rem minmax(0, 1fr);
-        gap: 3rem;
-        align-items: start;
-        padding-block: 2.5rem 4rem;
-      }
-      .toc {
-        position: sticky;
-        top: 5.25rem;
-        max-height: calc(100dvh - 6rem);
-        overflow: auto;
-      }
-      .toc ol {
-        list-style: none;
-        margin: 0;
-        padding: 0;
-        counter-reset: s;
-      }
-      .toc a {
-        display: block;
-        counter-increment: s;
-        padding: 0.35rem 0.75rem;
-        border-left: 2px solid var(--color-border);
-        text-decoration: none;
-        color: var(--color-text-secondary);
-        font-size: 0.95rem;
-      }
-      .toc a::before {
-        content: counter(s) ". ";
-      }
-      .toc a:hover {
-        color: var(--color-text);
-      }
-      .toc a.is-current {
-        color: var(--color-text);
-        border-left-color: var(--color-primary);
-        background: var(--color-bg-warm);
-        font-weight: 600;
-      }
-      .doc section {
-        scroll-margin-top: 5rem;
-        padding-bottom: 2.5rem;
-        margin-bottom: 2.5rem;
-        border-bottom: 1px solid var(--color-border);
-      }
-      .doc section:focus {
-        outline: none;
-      }
-      .doc section:last-child {
-        border-bottom: 0;
-        margin-bottom: 0;
-      }
-      .doc h1 {
-        font-size: clamp(2rem, 4vw, 2.75rem);
-        margin-top: 0;
-      }
-      .doc h2 {
-        font-size: 1.6rem;
-        margin: 0 0 0.75rem;
-      }
-      .doc h3 {
-        font-size: 1.1rem;
-        margin: 1.5rem 0 0.4rem;
-      }
-      .doc li {
-        margin-bottom: 0.35rem;
-      }
-      .steps {
-        list-style: none;
-        padding: 0;
-        counter-reset: step;
-      }
-      .steps > li {
-        counter-increment: step;
-        position: relative;
-        padding-left: 2.75rem;
-        margin-bottom: 1rem;
-      }
-      .steps > li::before {
-        content: counter(step);
-        position: absolute;
-        left: 0;
-        top: 0;
-        width: 1.9rem;
-        height: 1.9rem;
-        border-radius: 50%;
-        background: var(--color-mint);
-        color: var(--color-mint-text);
-        display: grid;
-        place-items: center;
-        font-weight: 600;
-      }
-      .note {
-        background: var(--color-bg-warm);
-        border-left: 4px solid var(--color-primary);
-        border-radius: 12px;
-        padding: 0.85rem 1.1rem;
-        margin: 1rem 0;
-      }
-      .note.warn {
-        border-left-color: var(--color-secondary);
-      }
-      .table-wrap {
-        overflow-x: auto;
-        border: 1px solid var(--color-border);
-        border-radius: 14px;
-      }
-      table {
-        border-collapse: collapse;
-        width: 100%;
-        font-size: 0.95rem;
-      }
-      th,
-      td {
-        text-align: left;
-        vertical-align: top;
-        padding: 0.65rem 0.9rem;
-        border-bottom: 1px solid var(--color-border);
-      }
-      th {
-        background: var(--color-bg-warm);
-      }
-      tr:last-child > * {
-        border-bottom: 0;
-      }
-      td:first-child {
-        white-space: nowrap;
-      }
-      .shot {
-        margin: 1.25rem 0;
-      }
-      .shot img,
-      .shot svg {
-        display: block;
-        width: 100%;
-        height: auto;
-        border: 1px solid var(--color-border);
-        border-radius: 12px;
-      }
-      .shot figcaption {
-        margin-top: 0.4rem;
-        font-size: 0.9rem;
-        color: var(--color-text-secondary);
-      }
-      .legend {
-        columns: 14rem;
-        margin: 0.5rem 0 0;
-      }
-      .legend li {
-        break-inside: avoid;
-      }
-      .shot-pair {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
-        gap: 1rem;
-        align-items: end;
-      }
-      details {
-        border: 1px solid var(--color-border);
-        border-radius: 14px;
-        padding: 0.75rem 1rem;
-        margin-bottom: 0.6rem;
-      }
-      summary {
-        cursor: pointer;
-        font-weight: 600;
-      }
-      @media (max-width: 800px) {
-        .doc {
-          grid-template-columns: minmax(0, 1fr);
-          gap: 1rem;
-        }
-        .toc {
-          position: static;
-          max-height: none;
-        }
-        .toc ol {
-          display: flex;
-          flex-wrap: wrap;
-          gap: 0.4rem;
-        }
-        .toc a {
-          border: 1px solid var(--color-border);
-          border-radius: var(--radius-pill);
-          font-size: 0.85rem;
-        }
-        td:first-child {
-          white-space: normal;
-        }
-      }
-      @media print {
-        .site-header,
-        .toc {
-          display: none;
-        }
-        .doc {
-          display: block;
-        }
-      }
-    </style>
+    <link rel="stylesheet" href="./doc.css" />
   </head>
   <body>
     <a class="skip-link" href="#guide">Skip to the guide</a>
@@ -283,10 +79,6 @@
               Antigravity and OpenCode command-line tools. You can also use a
               Gemini key, an OpenAI-compatible service, Ollama, Codex or Claude
               Code.
-            </li>
-            <li>
-              <strong>Optional:</strong> a free AssemblyAI key for more accurate
-              live transcription.
             </li>
           </ul>
           <div class="note">
@@ -481,6 +273,10 @@
             </table>
           </div>
           <h3>Buy and unlock</h3>
+          <p>
+            For payment, lost codes and error messages, see the
+            <a href="./payment-guide.html">payment and pass guide</a>.
+          </p>
           <ol class="steps">
             <li>
               Open <a href="./index.html#pricing">Pricing</a> (or press
@@ -627,12 +423,13 @@
           </figure>
           <h3>2. Set up speech (Audio &amp; Speech tab)</h3>
           <p>
-            Get a key from the
-            <a href="https://www.assemblyai.com/dashboard/api-keys"
-              >AssemblyAI API Keys page</a
-            >, paste it in, choose the English or multilingual model, and save.
-            Without a key, Windows built-in speech is used, which is less
-            accurate.
+            <strong>Free offline transcription (default):</strong> InterviewNote
+            uses <strong>IndicConformer CTC (INT8 ONNX)</strong> for free,
+            private speech-to-text on both your microphone and speaker audio —
+            no API key needed. The <strong>Indian English (175 MB)</strong>
+            model downloads automatically in the background on first launch, and
+            you can optionally download <strong>Hindi (198 MB)</strong> or
+            switch to <strong>Lightweight English (61 MB)</strong> anytime.
           </p>
 
           <figure class="shot">
@@ -642,15 +439,23 @@
               rel="noopener"
               ><img
                 src="./assets/guide/settings-audio.png"
-                alt="Audio and Speech tab with arrows to the API key, speech model and Save Settings"
+                alt="Audio and Speech tab with the Offline Speech Recognition dropdown, Download English and Hindi buttons, and Save Settings"
                 width="1274"
                 height="890"
                 loading="lazy"
             /></a>
             <figcaption>Settings → Audio &amp; Speech</figcaption>
             <ol class="legend">
-              <li>Paste your AssemblyAI key.</li>
-              <li>Choose the speech model.</li>
+              <li>
+                Choose your <strong>Offline Speech Recognition</strong> engine:
+                Indian English (175 MB), Hindi (198 MB), or Lightweight English
+                (61 MB).
+              </li>
+              <li>
+                <strong>Indian English</strong> downloads automatically in the
+                background on first launch; click to download
+                <strong>Hindi (198 MB)</strong> or retry English anytime.
+              </li>
               <li>Press <strong>Save Settings</strong>.</li>
             </ol>
           </figure>
@@ -1034,9 +839,9 @@
           <ul>
             <li>API keys saved in Settings are encrypted on your computer.</li>
             <li>
-              Cloud AI and AssemblyAI receive what you send them: audio, text or
-              screenshots. Use Ollama with Windows speech to keep that
-              processing on your computer.
+              Cloud AI receives what you send it: text or screenshots. Use
+              Ollama with offline speech recognition to keep that processing on
+              your computer.
             </li>
             <li>
               Turn on
@@ -1107,32 +912,17 @@
     </div>
 
     <footer class="site-footer">
-      <div class="container footer-inner"><p>InterviewNote</p></div>
+      <div class="container footer-inner">
+        <p>InterviewNote</p>
+        <nav class="footer-links" aria-label="Legal and help">
+          <a href="./payment-guide.html">Payment guide</a>
+          <a href="./privacy.html">Privacy</a>
+          <a href="./terms.html">Terms</a>
+          <a href="./delivery.html">Delivery</a>
+        </nav>
+      </div>
     </footer>
 
-    <script>
-      // Highlight the current section in browsers without scroll-target-group, and expose it to screen readers.
-      const links = document.querySelectorAll(".toc a");
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries
-            .filter((e) => e.isIntersecting)
-            .forEach(({ target }) => {
-              links.forEach((a) => {
-                const on = a.hash === "#" + target.id;
-                a.classList.toggle(
-                  "is-current",
-                  on && !CSS.supports("scroll-target-group: auto"),
-                );
-                a.setAttribute("aria-current", on);
-              });
-            });
-        },
-        { rootMargin: "-20% 0px -70% 0px" },
-      );
-      document
-        .querySelectorAll("main section")
-        .forEach((s) => observer.observe(s));
-    </script>
+    <script src="./doc.js"></script>
   </body>
 </html>

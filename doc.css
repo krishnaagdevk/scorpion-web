@@ -1,0 +1,213 @@
+/* Shared by the guide and legal pages. */
+body {
+  overflow-x: clip;
+} /* "hidden" on the body would break the sticky contents list */
+.doc {
+  display: grid;
+  grid-template-columns: 15rem minmax(0, 1fr);
+  gap: 3rem;
+  align-items: start;
+  padding-block: 2.5rem 4rem;
+}
+.toc {
+  position: sticky;
+  top: 5.25rem;
+  max-height: calc(100dvh - 6rem);
+  overflow: auto;
+}
+.toc ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  counter-reset: s;
+}
+.toc a {
+  display: block;
+  counter-increment: s;
+  padding: 0.35rem 0.75rem;
+  border-left: 2px solid var(--color-border);
+  text-decoration: none;
+  color: var(--color-text-secondary);
+  font-size: 0.95rem;
+}
+.toc a::before {
+  content: counter(s) ". ";
+}
+.toc a:hover {
+  color: var(--color-text);
+}
+.toc a.is-current {
+  color: var(--color-text);
+  border-left-color: var(--color-primary);
+  background: var(--color-bg-warm);
+  font-weight: 600;
+}
+.doc section {
+  scroll-margin-top: 5rem;
+  padding-bottom: 2.5rem;
+  margin-bottom: 2.5rem;
+  border-bottom: 1px solid var(--color-border);
+}
+.doc section:focus {
+  outline: none;
+}
+.doc section:last-child {
+  border-bottom: 0;
+  margin-bottom: 0;
+}
+.doc h1 {
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  margin-top: 0;
+}
+.doc h2 {
+  font-size: 1.6rem;
+  margin: 0 0 0.75rem;
+}
+.doc h3 {
+  font-size: 1.1rem;
+  margin: 1.5rem 0 0.4rem;
+}
+.doc li {
+  margin-bottom: 0.35rem;
+}
+.steps {
+  list-style: none;
+  padding: 0;
+  counter-reset: step;
+}
+.steps > li {
+  counter-increment: step;
+  position: relative;
+  padding-left: 2.75rem;
+  margin-bottom: 1rem;
+}
+.steps > li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 50%;
+  background: var(--color-mint);
+  color: var(--color-mint-text);
+  display: grid;
+  place-items: center;
+  font-weight: 600;
+}
+.note {
+  background: var(--color-bg-warm);
+  border-left: 4px solid var(--color-primary);
+  border-radius: 12px;
+  padding: 0.85rem 1.1rem;
+  margin: 1rem 0;
+}
+.note.warn {
+  border-left-color: var(--color-secondary);
+}
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.95rem;
+}
+th,
+td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.65rem 0.9rem;
+  border-bottom: 1px solid var(--color-border);
+}
+th {
+  background: var(--color-bg-warm);
+}
+tr:last-child > * {
+  border-bottom: 0;
+}
+td:first-child {
+  white-space: nowrap;
+}
+.shot {
+  margin: 1.25rem 0;
+}
+.shot img,
+.shot svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+}
+.shot figcaption {
+  margin-top: 0.4rem;
+  font-size: 0.9rem;
+  color: var(--color-text-secondary);
+}
+.legend {
+  columns: 14rem;
+  margin: 0.5rem 0 0;
+}
+.legend li {
+  break-inside: avoid;
+}
+.shot-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1rem;
+  align-items: end;
+}
+details {
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  padding: 0.75rem 1rem;
+  margin-bottom: 0.6rem;
+}
+summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+@media (max-width: 800px) {
+  .doc {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+  .toc {
+    position: static;
+    max-height: none;
+  }
+  .toc ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .toc a {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    font-size: 0.85rem;
+  }
+  td:first-child {
+    white-space: normal;
+  }
+}
+@media print {
+  .site-header,
+  .toc {
+    display: none;
+  }
+  .doc {
+    display: block;
+  }
+}
+/* Unfilled business details on the legal pages */
+.ph {
+  background: var(--color-secondary);
+  padding: 0 0.3rem;
+  border-radius: 4px;
+}
+.doc .hero-meta {
+  margin: 0 0 2rem;
+}

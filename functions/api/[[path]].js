@@ -26,6 +26,8 @@ export async function onRequest(context) {
   const target = `${origin}${url.pathname}${url.search}`;
   const headers = new Headers(request.headers);
   headers.delete("host");
+  // The server sees one shared address for all visitors, so tell it whose request this is.
+  headers.set("x-visitor-ip", request.headers.get("cf-connecting-ip") || "");
 
   const init = {
     method: request.method,
