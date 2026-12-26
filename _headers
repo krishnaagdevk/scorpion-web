@@ -1,0 +1,17 @@
+# Security headers for every page and file (Cloudflare Pages). /api/* sets its own.
+/*
+  Strict-Transport-Security: max-age=31536000
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Cross-Origin-Opener-Policy: same-origin-allow-popups
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://*.razorpay.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.razorpay.com; connect-src 'self' https://*.razorpay.com; frame-src https://*.razorpay.com; form-action 'self' https://*.razorpay.com; object-src 'none'; base-uri 'none'; frame-ancestors 'none'
+
+# Videos and pictures: kept by the browser for a day.
+/assets/*
+  Cache-Control: public, max-age=86400
+
+# Demo videos, posters and captions use ?v= cache-busting, so cache them long-term.
+/assets/demo/*
+  Cache-Control: public, max-age=31536000, immutable

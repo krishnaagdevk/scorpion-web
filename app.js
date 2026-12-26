@@ -4,65 +4,81 @@ const SERVER_URL = ["localhost", "127.0.0.1"].includes(location.hostname)
   ? "http://localhost:8787"
   : "";
 
-const ARTIFACTS = {
-  "win-installer": "Download for Windows (.exe)",
-  "win-portable": "Download Portable (.exe)",
-  "mac-arm64": "Download for macOS (Apple Silicon)",
-  "mac-x64": "Download for macOS (Intel)",
-  "linux-appimage": "Download for Linux (.AppImage)",
-};
-
 function detectPlatform() {
   const ua = navigator.userAgent.toLowerCase();
   const platform = (navigator.platform || "").toLowerCase();
 
   if (ua.includes("win") || platform.includes("win")) {
-    return { os: "windows", primaryArtifact: "win-installer" };
+    return { os: "windows" };
   }
   if (ua.includes("mac") || platform.includes("mac")) {
-    return { os: "macos", primaryArtifact: "mac-arm64" };
+    return { os: "macos" };
   }
   if (ua.includes("linux") || platform.includes("linux")) {
-    return { os: "linux", primaryArtifact: "linux-appimage" };
+    return { os: "linux" };
   }
   return null;
 }
 
-// Highlights Windows (.exe) as the active release; macOS and Linux are disabled for now.
+// Only Windows is available for now, so tell everyone else before they download.
 function markPlatform() {
-  const detected = detectPlatform();
-  const primaryLabel = document.getElementById("primary-download-label");
+  const os = detectPlatform()?.os;
   const osNote = document.getElementById("detected-os-note");
-
-  if (primaryLabel) primaryLabel.textContent = ARTIFACTS["win-installer"];
-  document
-    .querySelector('.download-card[data-os="windows"]')
-    ?.classList.add("is-recommended");
-
-  if (!detected || !osNote) return;
-  if (detected.os === "windows") {
-    osNote.textContent =
-      "Detected Windows — click above or below to download InterviewNote-Setup.exe.";
-  } else {
-    osNote.textContent = `Detected ${detected.os.toUpperCase()} — ${detected.os === "macos" ? "macOS (.dmg)" : "Linux (.AppImage)"} will be available soon. Windows (.exe) builds are ready below.`;
+  if (osNote && os && os !== "windows") {
+    osNote.textContent = `InterviewNote runs on Windows 10 and 11. ${os === "macos" ? "macOS" : "Linux"} is coming soon.`;
   }
 }
 
-function wireDownloadLinks(links) {
-  document.querySelectorAll("[data-artifact]").forEach((anchor) => {
-    const url = links[anchor.dataset.artifact];
-    if (url) {
-      anchor.href = url;
-      return;
-    }
-    anchor.removeAttribute("href");
-    anchor.setAttribute("aria-disabled", "true");
-    anchor.textContent += " (coming soon)";
-  });
+// The installer address is only used once the terms are accepted; the server can replace it.
+let installerUrl =
+  "https://pub-5dd7e6caa50540378e078bf897be3e3b.r2.dev/InterviewNote-Setup.exe";
 
-  const primary = links["win-installer"];
-  if (primary) document.getElementById("primary-download-btn").href = primary;
+function wireDownloadLinks(links) {
+  if (links["win-installer"]) installerUrl = links["win-installer"];
+  document.querySelectorAll("[data-artifact]").forEach((button) => {
+    if (links[button.dataset.artifact]) return;
+    button.disabled = true;
+    button.textContent += " (coming soon)";
+  });
 }
+
+// Every download goes through this dialog: Smart App Control steps, then the terms checkbox.
+const sacDialog = document.getElementById("sac-dialog");
+const downloadForm = document.getElementById("download-form");
+const termsCheck = document.getElementById("terms-check");
+const sacConfirmBtn = document.getElementById("sac-confirm-download");
+
+const syncConsent = () => {
+  sacConfirmBtn.disabled = !termsCheck.checked;
+};
+termsCheck.addEventListener("change", syncConsent);
+
+document
+  .querySelectorAll('#primary-download-btn, [data-artifact="win-installer"]')
+  .forEach((button) =>
+    button.addEventListener("click", () => {
+      termsCheck.checked = false; // consent is given afresh for each download
+      syncConsent();
+      sacDialog.showModal();
+    }),
+  );
+
+downloadForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  if (!termsCheck.checked) return;
+  sacDialog.close();
+  location.assign(installerUrl);
+});
+
+document
+  .getElementById("sac-dialog-close")
+  ?.addEventListener("click", () => sacDialog.close());
+document
+  .getElementById("sac-cancel-btn")
+  ?.addEventListener("click", () => sacDialog.close());
+sacDialog?.addEventListener("click", (event) => {
+  if (event.target === sacDialog) sacDialog.close();
+});
 
 const navToggle = document.getElementById("nav-toggle");
 const primaryNav = document.getElementById("primary-nav");
@@ -80,6 +96,98 @@ if (navToggle && primaryNav) {
 }
 
 markPlatform();
+
+// One large, labelled play button until the video starts; the browser's own controls after that.
+const demoVideo = document.getElementById("demo-video");
+const demoPlay = document.getElementById("demo-play");
+if (demoVideo && demoPlay) {
+  demoPlay.hidden = false;
+  demoVideo.controls = false;
+  demoPlay.addEventListener("click", () => {
+    demoVideo.play().catch(() => {});
+    demoVideo.focus();
+  });
+  const showControls = () => {
+    demoVideo.controls = true;
+    demoPlay.hidden = true;
+  };
+  demoVideo.addEventListener("play", showControls, { once: true });
+  demoVideo.addEventListener("error", showControls, { once: true });
+}
+
+// Lazy-load fallback for offscreen videos in browsers without native HTMLMediaElement loading support.
+function hydrateLazyVideo(media) {
+  if (media.dataset.poster) {
+    media.poster = media.dataset.poster;
+    delete media.dataset.poster;
+  }
+  if (media.dataset.preload) {
+    media.preload = media.dataset.preload;
+    delete media.dataset.preload;
+  }
+}
+
+if (!Object.hasOwn(HTMLMediaElement.prototype, "loading")) {
+  const lazyVideos = document.querySelectorAll('video[loading="lazy"]');
+  if (lazyVideos.length) {
+    const mediaObserver = new IntersectionObserver(
+      (entries, observer) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          hydrateLazyVideo(entry.target);
+          observer.unobserve(entry.target);
+        }
+      },
+      { rootMargin: "200px 0px" },
+    );
+
+    for (const video of lazyVideos) {
+      if (video.hasAttribute("poster")) {
+        video.dataset.poster = video.getAttribute("poster");
+        video.removeAttribute("poster");
+      }
+      if (video.hasAttribute("preload") && video.getAttribute("preload") !== "none") {
+        video.dataset.preload = video.getAttribute("preload");
+      }
+      video.preload = "none";
+      mediaObserver.observe(video);
+    }
+  }
+}
+
+// Chapter links jump inside the video on the page. Without this script they open the file at that time.
+document.querySelectorAll("[data-video]").forEach((link) => {
+  link.addEventListener("click", (event) => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+    event.preventDefault();
+    const video = document.getElementById(link.dataset.video);
+    if (!video) return;
+    hydrateLazyVideo(video);
+    const time = Number(link.dataset.time);
+    const seekAndPlay = () => {
+      video.currentTime = time;
+      video.play().catch(() => {});
+    };
+    if (video.readyState >= 1) {
+      seekAndPlay();
+    } else {
+      video.addEventListener("loadedmetadata", seekAndPlay, { once: true });
+      video.load();
+    }
+    video.scrollIntoView({ block: "nearest" });
+  });
+});
+
+// Starting one video pauses the others, so two voices never overlap.
+document.addEventListener(
+  "play",
+  (event) => {
+    document.querySelectorAll("video").forEach((video) => {
+      if (video !== event.target) video.pause();
+    });
+  },
+  true,
+);
 
 const dialog = document.getElementById("pass-dialog");
 const dialogTitle = document.getElementById("pass-dialog-title");
@@ -118,7 +226,13 @@ const openOrders = () =>
   (recall(OPEN_ORDERS) || []).filter((o) => Date.now() - o.at < OPEN_ORDER_MS);
 
 const rememberOrder = (id) =>
-  remember(OPEN_ORDERS, [...openOrders(), { id, at: Date.now() }].slice(-3));
+  remember(
+    OPEN_ORDERS,
+    [
+      ...openOrders().filter((o) => o.id !== id),
+      { id, at: Date.now() },
+    ].slice(-3),
+  );
 
 const forgetOrder = (id) =>
   remember(
@@ -136,8 +250,10 @@ function openDialogView(view, title) {
 }
 
 function showPassCode({ code, expiresAt, paymentId }) {
-  remember(LAST_PASS, { code, expiresAt, paymentId });
-  lastPassNote.hidden = false;
+  if (expiresAt > Date.now()) {
+    remember(LAST_PASS, { code, expiresAt, paymentId });
+    lastPassNote.hidden = false;
+  }
   codeValue.textContent = code;
   const expiry = expiresAt ? new Date(expiresAt).toLocaleString() : "";
   codeMeta.textContent = [
@@ -196,14 +312,61 @@ document
     );
   });
 
+// The app refuses the code of an ended pass, so only a running one is offered.
+async function offerLastPass() {
+  let pass = recall(LAST_PASS);
+  if (!pass) return;
+  if (!(pass.expiresAt > Date.now())) {
+    // The saved end date can be too early (see above), so the server decides.
+    try {
+      pass = await postApi("/api/recover", { payment_id: pass.paymentId });
+    } catch (_) {
+      return; // offline: ask again on the next visit
+    }
+    const live = pass.expiresAt > Date.now();
+    remember(LAST_PASS, live ? pass : null);
+    if (!live) return;
+  }
+  lastPassNote.hidden = false;
+}
+
+// The code of an order this browser started. Throws while it is not paid.
+async function claimOrder(id) {
+  const pass = await postApi("/api/buy/verify", { order_id: id });
+  if (!pass.code) throw new Error(pass.message);
+  forgetOrder(id);
+  showPassCode(pass);
+}
+
+// Back from PayPal or Stripe (?paid=1&token=<order>): show the code, or say why there is none.
+async function finishReturn() {
+  const params = new URLSearchParams(location.search);
+  if (!params.has("paid")) return;
+  const id = params.get("token") || openOrders().at(-1)?.id;
+  // Out of the address bar, so a reload or a shared link does not repeat it.
+  history.replaceState(null, "", `${location.pathname}#pricing`);
+  if (!id) return;
+  rememberOrder(id); // a reload keeps trying while the payment is confirming
+  const status = document.getElementById("payment-status");
+  document.getElementById("pricing").scrollIntoView();
+  status.textContent = "Checking your payment\u2026";
+  try {
+    await claimOrder(id);
+    status.textContent = "";
+  } catch (err) {
+    status.textContent = err.message;
+  }
+  return id;
+}
+
 // Paid, but the tab was closed before the code appeared: show it on the next visit.
 async function resumeOrders() {
-  lastPassNote.hidden = !recall(LAST_PASS);
+  const done = await finishReturn();
+  await offerLastPass();
   for (const { id } of openOrders()) {
+    if (id === done) continue;
     try {
-      const pass = await postApi("/api/recover", { order_id: id });
-      forgetOrder(id);
-      showPassCode(pass);
+      await claimOrder(id);
     } catch (_) {
       /* not paid, or not confirmed yet */
     }
@@ -227,16 +390,50 @@ recoverView?.addEventListener("submit", async (e) => {
   }
 });
 
+const termsAgree = document.getElementById("terms-agree");
+
+function syncPlanButtons() {
+  const allowed = !termsAgree || termsAgree.checked;
+  document
+    .querySelectorAll("#pricing-grid [data-plan] button")
+    .forEach((btn) => {
+      btn.disabled = !allowed;
+    });
+}
+
+termsAgree?.addEventListener("change", () => {
+  syncPlanButtons();
+  const status = document.getElementById("pricing-status");
+  if (termsAgree.checked && status?.textContent.startsWith("Please agree")) {
+    status.textContent = "";
+  }
+});
+
 async function startCheckout(planId, button) {
   const status = document.getElementById("pricing-status");
+  if (termsAgree && !termsAgree.checked) {
+    status.textContent =
+      "Please agree to the Terms and Privacy Policy before buying a pass.";
+    termsAgree.focus();
+    return;
+  }
   const originalText = button.textContent;
   button.disabled = true;
   button.textContent = "Opening checkout…";
   status.textContent = "";
 
   try {
-    const order = await postApi("/api/buy/order", { plan: planId });
+    const order = await postApi("/api/buy/order", {
+      plan: planId,
+      currency: showDollars ? "USD" : "INR",
+    });
     rememberOrder(order.orderId);
+
+    // PayPal and Stripe have their own payment page, which returns here (finishReturn).
+    if (order.mode === "redirect") {
+      location.assign(order.url);
+      return;
+    }
 
     if (order.mode === "test") {
       document.getElementById("test-pay-desc").textContent =
@@ -271,7 +468,7 @@ async function startCheckout(planId, button) {
     const rzp = new window.Razorpay({
       key: order.keyId,
       amount: order.amount,
-      currency: "INR",
+      currency: order.currency || "INR",
       name: "InterviewNote",
       description: `${order.plan.name} pass`,
       order_id: order.orderId,
@@ -296,7 +493,7 @@ async function startCheckout(planId, button) {
   } catch (err) {
     status.textContent = err.message;
   } finally {
-    button.disabled = false;
+    button.disabled = Boolean(termsAgree && !termsAgree.checked);
     button.textContent = originalText;
   }
 }
@@ -304,6 +501,7 @@ async function startCheckout(planId, button) {
 function planCard(id, name, price, note) {
   const card = document.createElement("article");
   card.className = "card";
+  card.dataset.plan = id;
   const title = document.createElement("h3");
   title.textContent = name;
   const amount = document.createElement("p");
@@ -315,14 +513,77 @@ function planCard(id, name, price, note) {
   btn.type = "button";
   btn.className = "btn btn-secondary btn-block";
   btn.textContent = "Buy";
+  btn.disabled = Boolean(termsAgree && !termsAgree.checked);
   btn.setAttribute("aria-label", `Buy ${name} pass`);
   btn.addEventListener("click", () => startCheckout(id, btn));
   card.append(title, amount, detail, btn);
   return card;
 }
 
-async function loadFromServer() {
+// Dollars for visitors outside India, while the server can take them (it then sends `usd`, in cents).
+// The clock's time zone is only a first guess; the button under the passes switches it.
+let showDollars = false;
+const inIndia = () =>
+  ["Asia/Kolkata", "Asia/Calcutta"].includes(
+    Intl.DateTimeFormat().resolvedOptions().timeZone,
+  );
+const priceOf = ({ price, usd }) =>
+  showDollars ? `$${(usd / 100).toFixed(2)}` : `\u20b9${price}`;
+
+function showPlans(plans) {
   const grid = document.getElementById("pricing-grid");
+  grid.querySelectorAll("[data-plan]").forEach((card) => card.remove());
+  grid.append(
+    ...plans.map((plan) =>
+      planCard(
+        plan.id,
+        plan.name,
+        priceOf(plan),
+        plan.days === 1
+          ? "24 hours of full access"
+          : `${plan.days} days of full access`,
+      ),
+    ),
+  );
+  document.getElementById("currency-btn").textContent = showDollars
+    ? "Paying from India? Show prices in rupees"
+    : "Paying from outside India? Show prices in US dollars";
+}
+
+function setUpPlans(plans) {
+  document.getElementById("currency-note").hidden = !plans.some((p) => p.usd);
+  document.getElementById("currency-btn").addEventListener("click", () => {
+    showDollars = !showDollars;
+    showPlans(plans);
+  });
+  showPlans(plans);
+}
+
+// 15 December to 6 January, by the visitor's own calendar.
+function isHolidaySeason(date) {
+  const day = (date.getMonth() + 1) * 100 + date.getDate();
+  return day >= 1215 || day <= 106;
+}
+
+// Christmas dress for the free offer. Runs without the server, so an outage cannot take it away.
+function dressFreeOffer(today = new Date()) {
+  const holidays = isHolidaySeason(today);
+  document.documentElement.classList.toggle("is-holidays", holidays);
+  document.querySelectorAll("[data-gift]").forEach((el) => {
+    el.textContent = holidays
+      ? "\u{1F384} Christmas & New Year gift"
+      : "\u{1F381} Our gift to you";
+  });
+}
+
+document.getElementById("offer-pause").addEventListener("click", (event) => {
+  const paused = document.documentElement.classList.toggle("is-still");
+  event.target.textContent = paused ? "Play snow" : "Pause snow";
+});
+
+// The page starts as free (class is-free in index.html). Only an answer with Free mode off brings back
+// the prices, so a failed request never shows a paid page.
+async function loadFromServer() {
   const status = document.getElementById("pricing-status");
   try {
     const res = await fetch(`${SERVER_URL}/api/status`, {
@@ -331,26 +592,17 @@ async function loadFromServer() {
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const { plans, freeMode, downloads = {} } = await res.json();
     wireDownloadLinks(downloads);
-    grid.append(
-      ...plans.map(({ id, name, price, days }) =>
-        planCard(
-          id,
-          name,
-          `\u20b9${price}`,
-          days === 1
-            ? "24 hours of full access"
-            : `${days} days of full access`,
-        ),
-      ),
-    );
-    status.textContent = freeMode
-      ? "InterviewNote is free for everyone right now. No pass needed."
-      : "";
+    document.documentElement.classList.toggle("is-free", freeMode);
+    status.textContent = "";
+    showDollars = plans.some((p) => p.usd) && !inIndia();
+    if (freeMode) return; // nothing is on sale
+    setUpPlans(plans);
   } catch (_) {
     status.textContent =
-      "Prices and downloads could not be loaded. Refresh in a minute.";
+      "The latest details could not be loaded. Refresh in a minute.";
   }
 }
 
+dressFreeOffer();
 loadFromServer();
 resumeOrders();

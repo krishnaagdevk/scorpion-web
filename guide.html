@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="is-free">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -35,7 +35,27 @@
           <span class="brand-name">InterviewNote</span>
           <span class="brand-badge">User guide</span>
         </a>
-        <a class="btn btn-primary" href="./index.html#downloads">Download</a>
+        <button
+          type="button"
+          class="nav-toggle"
+          id="nav-toggle"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+          aria-label="Toggle navigation menu"
+        >
+          <span class="nav-toggle-bar"></span>
+          <span class="nav-toggle-bar"></span>
+          <span class="nav-toggle-bar"></span>
+        </button>
+
+        <nav class="site-nav" id="primary-nav" aria-label="Primary">
+          <a href="./index.html#how">How it works</a>
+          <a href="./index.html#videos">Videos</a>
+          <a href="./index.html#uses">When to use it</a>
+          <a href="./index.html#pricing">Pricing</a>
+          <a href="./guide.html" aria-current="page">Guide</a>
+          <a href="./index.html#downloads" class="nav-cta">Download</a>
+        </nav>
       </div>
     </header>
 
@@ -75,8 +95,8 @@
               updates and start your trial.
             </li>
             <li>
-              <strong>An AI source:</strong> the installer sets up the
-              Antigravity and OpenCode command-line tools. You can also use a
+              <strong>An AI source:</strong> on first launch the app sets up the
+              Antigravity and OpenCode tools in the background. You can also use a
               Gemini key, an OpenAI-compatible service, Ollama, Codex or Claude
               Code.
             </li>
@@ -90,6 +110,10 @@
 
         <section id="install" tabindex="-1">
           <h2>Install</h2>
+          <p>
+            Prefer to watch? See the
+            <a href="./index.html#setup-video">3-minute setup video</a>.
+          </p>
           <ol class="steps">
             <li>
               Open the <a href="./index.html#downloads">download section</a> and
@@ -228,6 +252,53 @@
                 </figure>
               </div>
             </li>
+            <li>
+              <div class="required-card" role="note" aria-label="Required step: Turn off Smart App Control">
+                <div class="required-card-head">
+                  <span class="required-badge">Must Do &middot; Required Step</span>
+                  <h3 class="required-card-title">Turn off Smart App Control (SmartScreen)</h3>
+                </div>
+                <p class="required-card-lead">
+                  This is required to use InterviewNote on Windows 11. If it stays on, Windows will block the app from running.
+                </p>
+                <div class="required-grid">
+                  <div>
+                    <ol class="required-steps">
+                      <li>Press the <kbd>Win</kbd> key, search for <strong>Windows Security</strong>, and open it.</li>
+                      <li>Click <strong>App &amp; browser control</strong> in the left sidebar.</li>
+                      <li>Open <strong>Smart App Control</strong> <em>(SmartScreen settings)</em>.</li>
+                      <li>Select <strong>Off</strong>, then launch <strong>InterviewNote</strong> again.</li>
+                    </ol>
+                    <span class="required-path">Windows Security &rarr; App &amp; browser control &rarr; Smart App Control &rarr; Off</span>
+                  </div>
+                  <button
+                    type="button"
+                    class="required-shot-btn"
+                    data-lightbox-open="sac-lightbox"
+                    aria-label="Click to enlarge Smart App Control screenshot"
+                  >
+                    <img
+                      src="./assets/guide/smart-app-control.png"
+                      alt="Windows Security showing annotated steps to open App & browser control, go to Smart App Control, and switch it Off"
+                      width="1265"
+                      height="960"
+                      loading="lazy"
+                    />
+                    <span class="required-zoom-hint">Click image to expand pop-up view</span>
+                  </button>
+                </div>
+              </div>
+              <dialog id="sac-lightbox" class="img-lightbox" aria-label="Smart App Control screenshot">
+                <div class="img-lightbox-bar">
+                  <strong>Windows Security &rarr; App &amp; browser control &rarr; Smart App Control &rarr; Off</strong>
+                  <button type="button" class="img-lightbox-close" data-lightbox-close>Close</button>
+                </div>
+                <img
+                  src="./assets/guide/smart-app-control.png"
+                  alt="Enlarged view of Windows Security Smart App Control set to Off"
+                />
+              </dialog>
+            </li>
             <li>Choose the install folder and finish the installer.</li>
             <li>
               A window titled <strong>InterviewNote setup</strong> installs
@@ -240,8 +311,8 @@
             </li>
           </ol>
           <div class="note">
-            Windows may list the app as <strong>Utility Host</strong>, for
-            example in Task Manager or the installed apps list.
+            Versions from before the rename are listed in Windows as
+            <strong>Utility Host</strong>. It is the same app.
           </div>
         </section>
 
@@ -284,7 +355,7 @@
             </li>
             <li>
               Copy the code shown, and save the
-              <strong>Payment ID</strong> (starts with <code>pay_</code>).
+              <strong>Payment ID</strong>.
             </li>
             <li>
               Paste the code on the app's lock screen, or in
@@ -919,10 +990,12 @@
           <a href="./privacy.html">Privacy</a>
           <a href="./terms.html">Terms</a>
           <a href="./delivery.html">Delivery</a>
+          <a href="./refunds.html">Refunds</a>
         </nav>
       </div>
     </footer>
 
     <script src="./doc.js"></script>
+    <script defer src="./chat.js"></script>
   </body>
 </html>

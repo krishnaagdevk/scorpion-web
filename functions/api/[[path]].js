@@ -6,12 +6,40 @@ const ALLOWED_PATHS = new Set([
   "/api/buy/order",
   "/api/buy/verify",
   "/api/recover",
+  "/api/chat",
   "/api/razorpay/webhook",
+  "/api/pay/webhook",
 ]);
 
+const PRICES_SECONDS = 60;
+
+// Prices, download links and free mode are the same for every visitor, so one answer is shared for a
+// minute. Saves a server request per visit.
 export async function onRequest(context) {
-  const { request, env } = context;
+  const { request } = context;
   const url = new URL(request.url);
+  if (request.method !== "GET" || url.pathname !== "/api/status")
+    return proxy(context, url);
+
+  url.search = "";
+  const key = new Request(url);
+  const saved = await caches.default.match(key);
+  if (saved) return saved;
+  const answer = await proxy(context, url);
+  if (!answer.ok) return answer;
+  // Built from plain text, so one visitor's compression is not saved for the next.
+  const shared = new Response(await answer.text(), {
+    headers: {
+      "content-type": "application/json",
+      "cache-control": `public, max-age=${PRICES_SECONDS}`,
+      "x-content-type-options": "nosniff",
+    },
+  });
+  context.waitUntil(caches.default.put(key, shared.clone()));
+  return shared;
+}
+
+async function proxy({ request, env }, url) {
   if (!ALLOWED_PATHS.has(url.pathname)) {
     return new Response(JSON.stringify({ error: "not_found" }), {
       status: 404,

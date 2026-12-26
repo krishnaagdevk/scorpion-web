@@ -1,14 +1,14 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="is-free">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Download InterviewNote for Windows (.exe) — an AI-powered technical interview prep and meeting co-pilot. macOS (.dmg) and Linux coming soon."
+      content="InterviewNote is a Windows app that sits beside your call, hears the question and shows an answer you can say in your own words. Completely free for everyone, with no limits."
     />
     <meta name="theme-color" content="#ffffff" />
-    <title>InterviewNote — AI Technical Interview &amp; Meeting Co-Pilot</title>
+    <title>InterviewNote: answers while you listen</title>
     <link rel="icon" type="image/png" href="./assets/icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -16,12 +16,20 @@
       href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./styles.css" />
+    <link
+      rel="preload"
+      as="image"
+      href="./assets/demo/poster.webp?v=2"
+      type="image/webp"
+      fetchpriority="high"
+    />
+    <link rel="stylesheet" href="./styles.css?v=10" />
     <script defer src="https://checkout.razorpay.com/v1/checkout.js"></script>
-    <script defer src="./app.js"></script>
+    <script defer src="./app.js?v=10"></script>
+    <script defer src="./chat.js"></script>
   </head>
   <body>
-    <a class="skip-link" href="#downloads">Skip to downloads</a>
+    <a class="skip-link" href="#top">Skip to content</a>
 
     <header class="site-header">
       <div class="container header-inner">
@@ -34,7 +42,6 @@
             class="brand-icon"
           />
           <span class="brand-name">InterviewNote</span>
-          <span class="brand-badge">v1.0.0</span>
         </a>
 
         <button
@@ -51,187 +58,700 @@
         </button>
 
         <nav class="site-nav" id="primary-nav" aria-label="Primary">
-          <a href="#features">Features</a>
-          <a href="#shortcuts">Shortcuts</a>
+          <a href="#how">How it works</a>
+          <a href="#uses">When to use it</a>
+          <a href="#compare">Compare</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#questions">Questions</a>
           <a href="./guide.html">Guide</a>
-          <a href="#pricing" class="nav-pricing">Pricing</a>
           <a href="#downloads" class="nav-cta">Download</a>
         </nav>
       </div>
     </header>
 
-    <main id="top">
+    <main id="top" tabindex="-1">
       <section class="hero">
-        <div class="container hero-grid">
-          <div class="hero-copy">
-            <p class="eyebrow">
-              Windows 10 / 11 (.exe) · macOS &amp; Linux coming soon
-            </p>
-            <h1>
-              Your quiet AI co-pilot for technical interviews &amp; meetings.
-            </h1>
-            <p class="lead">
-              Real-time speech transcription, screen-context OCR, and structured
-              coding breakdowns in a distraction-free overlay right beside your
-              editor.
-            </p>
+        <div class="container">
+          <p class="gift-tag hero-gift" data-free>
+            <span data-gift>&#127873; Our gift to you</span>: completely free and
+            unlimited for everyone
+          </p>
+          <h1>See the answer while you&rsquo;re still listening</h1>
+          <p class="lead">
+            InterviewNote sits beside your call. It hears the question and shows
+            an answer you can say in your own words.
+          </p>
+          <button
+            type="button"
+            id="primary-download-btn"
+            class="btn btn-primary btn-large"
+          >
+            <span id="primary-download-label">Download for Windows</span>
+          </button>
+          <p class="hero-meta" id="detected-os-note">
+            <span data-paid>Free for 20 minutes.</span>
+            <span data-free>No payment, no time limit, every feature included.</span>
+            No account needed.
+          </p>
 
-            <div class="hero-actions" id="primary-download-wrap">
-              <a
-                id="primary-download-btn"
-                class="btn btn-primary"
-                href="#downloads"
+          <div class="demo">
+            <video
+              id="demo-video"
+              width="1920"
+              height="1080"
+              poster="./assets/demo/poster.webp?v=2"
+              preload="metadata"
+              controls
+              playsinline
+              aria-label="InterviewNote demo with voiceover"
+            >
+              <source
+                src="./assets/demo/interviewnote-demo.mp4?v=2"
+                type="video/mp4"
+              />
+              <track
+                kind="captions"
+                srclang="en"
+                label="English"
+                src="./assets/demo/captions.vtt?v=2"
+              />
+            </video>
+            <button type="button" class="demo-play" id="demo-play" hidden>
+              <svg
+                viewBox="0 0 24 24"
+                width="20"
+                height="20"
+                aria-hidden="true"
               >
-                <span id="primary-download-label"
-                  >Download for Windows (.exe)</span
-                >
-              </a>
-              <a class="btn btn-secondary" href="#downloads"> All platforms </a>
-            </div>
-            <p class="hero-meta" id="detected-os-note">
-              Free to try for 20 minutes on Windows 10/11 (x64). macOS
-              (<code>.dmg</code>) and Linux (<code>.AppImage</code>) will be
-              available soon.
-            </p>
+                <path d="M7 4.5v15l13-7.5z" fill="currentColor" />
+              </svg>
+              Watch how it works <span>1 min 34 s, with sound</span>
+            </button>
           </div>
-
-          <aside class="hero-card" aria-label="InterviewNote workspace preview">
-            <div class="window-chrome">
-              <span class="dot"></span>
-              <span class="dot"></span>
-              <span class="dot"></span>
-              <span class="window-title"
-                >InterviewNote Overlay · Live Session</span
-              >
-            </div>
-            <div class="window-body">
-              <div class="mock-pill-row">
-                <span class="pill pill-green">Suggest · Alt+Shift+G</span>
-                <span class="pill pill-yellow">Notes · Alt+Shift+N</span>
-                <span class="pill pill-blue">Insights · Alt+Shift+I</span>
-              </div>
-              <div class="mock-block">
-                <p class="mock-label">Complexity &amp; Edge Cases</p>
-                <p class="mock-text">
-                  <strong>Time:</strong> O(n log n) &nbsp;·&nbsp;
-                  <strong>Space:</strong> O(n)
-                </p>
-              </div>
-              <div class="mock-block">
-                <p class="mock-label">Privacy-First Workspace</p>
-                <p class="mock-text">
-                  Screen-share window isolation, click-through pass-through
-                  mode, and OS-encrypted local API key storage.
-                </p>
-              </div>
-              <div class="mock-footer">
-                <span>Python · Java · C++ · TS · Go</span>
-                <span>Local &amp; Cloud AI</span>
-              </div>
-            </div>
-          </aside>
+          <p class="hero-meta">
+            The app screens are real. The people in the videos are actors, and
+            the questions and answers are examples.
+          </p>
         </div>
       </section>
 
-      <section id="downloads" class="section section-warm">
+      <section id="how" class="section">
+        <div class="container">
+          <h2>How it works</h2>
+          <ol class="how">
+            <li>
+              <h3>Open it beside your call</h3>
+              <p>
+                Install the app and join your practice call or meeting as usual.
+              </p>
+            </li>
+            <li>
+              <h3>Press <kbd>Alt+Shift+T</kbd></h3>
+              <p>It starts listening and writes down what people say.</p>
+            </li>
+            <li>
+              <h3>Glance and answer</h3>
+              <p>An answer appears on your screen. Say it in your own words.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section id="window" class="section">
+        <div class="container">
+          <h2>It stays out of your way</h2>
+          <p class="section-desc">
+            One small window you can fold, move, click through or put away. Each
+            is a single shortcut.
+          </p>
+          <figure class="bar-shot">
+            <img
+              src="./assets/app/bar.webp"
+              width="1280"
+              height="112"
+              loading="lazy"
+              alt="InterviewNote folded into one slim bar with a timer and the Listen, Screenshot, Ask AI and Hide buttons"
+            />
+            <figcaption>The whole app, folded into its bar.</figcaption>
+          </figure>
+          <ul class="feature-grid plain-list">
+            <li class="card">
+              <h3>Fold it to a bar</h3>
+              <p>The answers fold away and only the slim bar stays. A new question opens them again.</p>
+              <p><kbd>Alt+Shift+Q</kbd></p>
+            </li>
+            <li class="card">
+              <h3>Click through it</h3>
+              <p>In Ghost mode your clicks and typing go to the app underneath, so you can keep working.</p>
+              <p><kbd>Alt+Shift+P</kbd></p>
+            </li>
+            <li class="card">
+              <h3>Move it near your camera</h3>
+              <p>Dock it at the top of the screen, so you look at people while you read.</p>
+              <p><kbd>Alt+Shift+D</kbd></p>
+            </li>
+            <li class="card">
+              <h3>Put it away</h3>
+              <p>Hide everything at once. It has no taskbar button, so use the same keys to bring it back.</p>
+              <p><kbd>Alt+Shift+V</kbd></p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="sharing" class="section">
+        <div class="container">
+          <h2>Your notes stay on your side</h2>
+          <p class="section-desc">
+            When you share your screen, InterviewNote asks Windows to leave its
+            window out of the picture.
+          </p>
+          <div class="views">
+            <figure>
+              <figcaption>Your screen</figcaption>
+              <div class="view">
+                <div class="view-doc" aria-hidden="true">
+                  <strong>Release plan</strong><i></i><i></i><i></i><i></i>
+                </div>
+                <img
+                  src="./assets/app/suggest.webp"
+                  width="1280"
+                  height="1200"
+                  loading="lazy"
+                  alt="A document with the InterviewNote window on top of it"
+                />
+              </div>
+            </figure>
+            <figure>
+              <figcaption>What the call sees</figcaption>
+              <div class="view" role="img" aria-label="The same document without the InterviewNote window">
+                <div class="view-doc" aria-hidden="true">
+                  <strong>Release plan</strong><i></i><i></i><i></i><i></i>
+                </div>
+              </div>
+            </figure>
+          </div>
+          <p class="hero-meta">
+            Illustration with a real app window. Not every call app or recorder
+            respects this setting, so do a test share first. It is there to keep
+            private notes private, not to get around rules: if AI help is not
+            allowed, do not use it.
+          </p>
+        </div>
+      </section>
+
+      <section id="videos" class="section">
+        <div class="container">
+          <h2>Video guides</h2>
+          <p class="section-desc">
+            <span data-paid>Watch it in use, then follow along to install it and buy a
+            pass.</span>
+            <span data-free>Watch it in use, then follow along to install it.</span>
+          </p>
+          <article class="video-guide" id="people-video">
+            <div class="video-guide-copy">
+              <h3>See it used on a call</h3>
+              <p>A practice interview and a team meeting, showing what you see and what the other person sees.</p>
+            </div>
+            <video
+              id="video-people"
+              width="1920"
+              height="1080"
+              poster="./assets/demo/people-poster.webp?v=2"
+              preload="none"
+              loading="lazy"
+              controls
+              playsinline
+              aria-label="Video: InterviewNote used on a practice interview and a team meeting"
+            >
+              <source src="./assets/demo/interviewnote-people.mp4?v=2" type="video/mp4" />
+              <track
+                kind="captions"
+                srclang="en"
+                label="English"
+                src="./assets/demo/people-captions.vtt?v=2"
+              />
+            </video>
+            <div class="video-guide-chapters">
+              <p class="chapters-title">2 min. Jump to a part:</p>
+              <ol class="chapters">
+              <li>
+                <a href="./assets/demo/interviewnote-people.mp4?v=2#t=7" data-video="video-people" data-time="7"
+                  ><span class="chapter-time">0:07</span> Both screens, side by side</a
+                >
+              </li>
+              <li>
+                <a href="./assets/demo/interviewnote-people.mp4?v=2#t=14" data-video="video-people" data-time="14"
+                  ><span class="chapter-time">0:14</span> Start listening</a
+                >
+              </li>
+              <li>
+                <a href="./assets/demo/interviewnote-people.mp4?v=2#t=34" data-video="video-people" data-time="34"
+                  ><span class="chapter-time">0:34</span> Share your screen</a
+                >
+              </li>
+              <li>
+                <a href="./assets/demo/interviewnote-people.mp4?v=2#t=42" data-video="video-people" data-time="42"
+                  ><span class="chapter-time">0:42</span> Fold the window away</a
+                >
+              </li>
+              <li>
+                <a href="./assets/demo/interviewnote-people.mp4?v=2#t=56" data-video="video-people" data-time="56"
+                  ><span class="chapter-time">0:56</span> Ghost mode</a
+                >
+              </li>
+              <li>
+                <a href="./assets/demo/interviewnote-people.mp4?v=2#t=80" data-video="video-people" data-time="80"
+                  ><span class="chapter-time">1:20</span> In a team meeting</a
+                >
+              </li>
+              <li>
+                <a href="./assets/demo/interviewnote-people.mp4?v=2#t=100" data-video="video-people" data-time="100"
+                  ><span class="chapter-time">1:40</span> Get your notes</a
+                >
+              </li>
+              <li>
+                <a href="./assets/demo/interviewnote-people.mp4?v=2#t=105" data-video="video-people" data-time="105"
+                  ><span class="chapter-time">1:45</span> Add your resume</a
+                >
+              </li>
+              </ol>
+              <p class="video-note">Actors and a scripted example.</p>
+            </div>
+          </article>
+          <article class="video-guide" id="setup-video">
+            <div class="video-guide-copy">
+              <h3 data-paid>Install, pay and unlock</h3>
+              <h3 data-free>Install the app</h3>
+              <p data-paid>Every step from the download to a working pass, and how to get a lost code back.</p>
+              <p data-free>The first minute shows how to install. The rest is about passes, which you do not need.</p>
+            </div>
+            <video
+              id="video-setup"
+              width="1920"
+              height="1080"
+              poster="./assets/demo/setup-poster.webp?v=2"
+              preload="none"
+              loading="lazy"
+              controls
+              playsinline
+              aria-label="Video: how to install InterviewNote, buy a pass and recover a code"
+            >
+              <source src="./assets/demo/interviewnote-setup.mp4?v=2" type="video/mp4" />
+              <track
+                kind="captions"
+                srclang="en"
+                label="English"
+                src="./assets/demo/setup-captions.vtt?v=2"
+              />
+            </video>
+            <div class="video-guide-chapters">
+              <p class="chapters-title">2 min 11 s. Jump to a part:</p>
+              <ol class="chapters">
+              <li>
+                <a href="./assets/demo/interviewnote-setup.mp4?v=2#t=7" data-video="video-setup" data-time="7"
+                  ><span class="chapter-time">0:07</span> Download the app</a
+                >
+              </li>
+              <li>
+                <a href="./assets/demo/interviewnote-setup.mp4?v=2#t=11" data-video="video-setup" data-time="11"
+                  ><span class="chapter-time">0:11</span> Smart App Control</a
+                >
+              </li>
+              <li>
+                <a href="./assets/demo/interviewnote-setup.mp4?v=2#t=32" data-video="video-setup" data-time="32"
+                  ><span class="chapter-time">0:32</span> Get past the Windows warning</a
+                >
+              </li>
+              <li>
+                <a href="./assets/demo/interviewnote-setup.mp4?v=2#t=43" data-video="video-setup" data-time="43"
+                  ><span class="chapter-time">0:43</span> First start</a
+                >
+              </li>
+              <li data-paid>
+                <a href="./assets/demo/interviewnote-setup.mp4?v=2#t=54" data-video="video-setup" data-time="54"
+                  ><span class="chapter-time">0:54</span> Free trial and passes</a
+                >
+              </li>
+              <li data-paid>
+                <a href="./assets/demo/interviewnote-setup.mp4?v=2#t=63" data-video="video-setup" data-time="63"
+                  ><span class="chapter-time">1:03</span> Pay and copy your code</a
+                >
+              </li>
+              <li data-paid>
+                <a href="./assets/demo/interviewnote-setup.mp4?v=2#t=81" data-video="video-setup" data-time="81"
+                  ><span class="chapter-time">1:21</span> Unlock the app</a
+                >
+              </li>
+              <li data-paid>
+                <a href="./assets/demo/interviewnote-setup.mp4?v=2#t=96" data-video="video-setup" data-time="96"
+                  ><span class="chapter-time">1:36</span> Find a lost code</a
+                >
+              </li>
+              </ol>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="uses" class="section">
+        <div class="container">
+          <h2>When to use it</h2>
+          <p class="section-desc">
+            Each one is a single shortcut. It works without leaving your call.
+          </p>
+          <article class="use">
+            <div class="use-copy">
+              <p class="use-when">Practising with a friend</p>
+              <h3>Hear the question, see an answer</h3>
+              <p>
+                Start listening once. When a question is asked, the answer
+                appears by itself, beginning with one line you can say out loud.
+              </p>
+              <p class="keys"><kbd>Alt</kbd><kbd>Shift</kbd><kbd>T</kbd></p>
+            </div>
+            <img
+              src="./assets/app/answer.webp"
+              width="1280"
+              height="1500"
+              loading="lazy"
+              alt="InterviewNote showing the question it heard and a short answer with a line to say first"
+            />
+          </article>
+          <article class="use">
+            <div class="use-copy">
+              <p class="use-when">Missed what someone said</p>
+              <h3>Read it back</h3>
+              <p>
+                The Transcript tab shows what you said and what they said, in
+                writing. Speak English, Hindi or Hinglish.
+              </p>
+              <p class="keys"><kbd>Alt</kbd><kbd>Shift</kbd><kbd>T</kbd></p>
+            </div>
+            <img
+              src="./assets/app/transcript.webp"
+              width="1280"
+              height="800"
+              loading="lazy"
+              alt="The Transcript tab with one line from you and one from the other person"
+            />
+          </article>
+          <article class="use">
+            <div class="use-copy">
+              <p class="use-when">Stuck on a coding problem</p>
+              <h3>Show it your screen</h3>
+              <p>
+                It reads the problem on your screen, then gives you the idea,
+                the code and how fast it runs.
+              </p>
+              <p class="keys"><kbd>Alt</kbd><kbd>Shift</kbd><kbd>S</kbd></p>
+            </div>
+            <img
+              src="./assets/app/code.webp"
+              width="1280"
+              height="1660"
+              loading="lazy"
+              alt="InterviewNote explaining an approach, followed by Python code and its time and space cost"
+            />
+          </article>
+          <article class="use">
+            <div class="use-copy">
+              <p class="use-when">Put on the spot in a meeting</p>
+              <h3>Get something to say</h3>
+              <p>
+                It uses what has been said so far to suggest your next sentence.
+              </p>
+              <p class="keys"><kbd>Alt</kbd><kbd>Shift</kbd><kbd>G</kbd></p>
+            </div>
+            <img
+              src="./assets/app/suggest.webp"
+              width="1280"
+              height="1200"
+              loading="lazy"
+              alt="A suggested reply to the question: can we still ship the payment update on Friday?"
+            />
+          </article>
+          <article class="use">
+            <div class="use-copy">
+              <p class="use-when">When the call ends</p>
+              <h3>Leave with notes</h3>
+              <p>
+                The topic, what was decided and what you need to do, written for
+                you.
+              </p>
+              <p class="keys"><kbd>Alt</kbd><kbd>Shift</kbd><kbd>N</kbd></p>
+            </div>
+            <img
+              src="./assets/app/notes.webp"
+              width="1280"
+              height="1320"
+              loading="lazy"
+              alt="Meeting notes listing the topic, what was decided and what to do next"
+            />
+          </article>
+          <h3 class="more-keys-title">More shortcuts</h3>
+          <ul class="more-keys">
+            <li><kbd>Alt+Shift+V</kbd> Hide everything, or bring it back</li>
+            <li><kbd>Alt+Shift+A</kbd> Ask AI about the conversation so far</li>
+            <li><kbd>Alt+Shift+I</kbd> List the key points and follow-ups</li>
+            <li><kbd>Alt+Shift+Q</kbd> Fold the app to a slim bar</li>
+            <li><kbd>Alt+Shift+P</kbd> Click what is behind the app</li>
+            <li><kbd>Alt+Shift+Arrow</kbd> Move the window</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="types" class="section">
+        <div class="container">
+          <h2>Practise every kind of question</h2>
+          <p class="section-desc">
+            It works out what kind of question it heard and lays the answer out
+            to match.
+          </p>
+          <div class="types">
+            <ul class="feature-grid plain-list">
+              <li class="card">
+                <h3>Coding</h3>
+                <p>What to ask first, the approach, working code, time and space cost, and edge cases.</p>
+              </li>
+              <li class="card">
+                <h3>System design</h3>
+                <p>The parts, how data flows through them, and the trade-offs to talk about.</p>
+              </li>
+              <li class="card">
+                <h3>Behavioural</h3>
+                <p>A short story: situation, task, action, result. Add your resume and it uses your own work.</p>
+              </li>
+              <li class="card">
+                <h3>Concepts</h3>
+                <p>A direct answer in a sentence or two, then how it works underneath.</p>
+              </li>
+            </ul>
+            <img
+              src="./assets/app/behavioral.webp"
+              width="1280"
+              height="1320"
+              loading="lazy"
+              alt="InterviewNote answering a behavioural question with a situation, an action and a result"
+            />
+          </div>
+        </div>
+      </section>
+
+      <section id="compare" class="section">
+        <div class="container">
+          <h2 id="compare-title">How it compares</h2>
+          <p class="section-desc">
+            InterviewNote next to Interview Coder, a well-known paid app.
+          </p>
+          <div class="table-wrap" role="region" aria-labelledby="compare-title" tabindex="0">
+            <table class="compare">
+              <thead>
+                <tr>
+                  <td></td>
+                  <th scope="col">InterviewNote</th>
+                  <th scope="col">Interview Coder</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Price of AI answers</th>
+                  <td>
+                    <span data-free>Free</span>
+                    <span data-paid>Free for 20 minutes, then a <a href="#pricing">day or week pass</a></span>
+                  </td>
+                  <td>&#8377;13,329 a month or &#8377;29,999 once</td>
+                </tr>
+                <tr>
+                  <th scope="row">Subscription</th>
+                  <td>None. Nothing renews</td>
+                  <td>Monthly plan, or pay once</td>
+                </tr>
+                <tr>
+                  <th scope="row">AI model</th>
+                  <td>You choose, including models that run on your own computer</td>
+                  <td>Theirs, included in the price</td>
+                </tr>
+                <tr>
+                  <th scope="row">Listens to the call</th>
+                  <td>Yes</td>
+                  <td>Yes</td>
+                </tr>
+                <tr>
+                  <th scope="row">Works on</th>
+                  <td>Windows 10 and 11</td>
+                  <td>Windows and Mac</td>
+                </tr>
+                <tr>
+                  <th scope="row">Help</th>
+                  <td>Written guide and videos</td>
+                  <td>24/7 support</td>
+                </tr>
+                <tr>
+                  <th scope="row">Made for</th>
+                  <td>Practice, study and meetings where AI is allowed</td>
+                  <td>Live technical interviews</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="hero-meta">
+            From interviewcoder.co as shown in India on 25 December 2026. Prices
+            can change. The name Interview Coder belongs to its owner, who is not
+            connected with us.
+          </p>
+        </div>
+      </section>
+
+      <section id="pricing" class="section">
         <div class="container">
           <div class="section-head">
-            <p class="eyebrow">Direct Installers</p>
-            <h2>Download InterviewNote</h2>
-            <p class="section-desc">
-              Windows <code>.exe</code> installer is ready now. Native macOS
-              (<code>.dmg</code>) and Linux (<code>.AppImage</code>) builds will
-              be available soon.
+            <h2 data-paid>Try it free, then pick a pass</h2>
+            <h2 data-free><span class="free-word">Unlimited</span> and free for everyone</h2>
+            <p class="section-desc" data-free>
+              InterviewNote is completely free to use for each and every person.
+              Install it and use everything, as much as you like.
             </p>
-            <p class="section-desc" style="margin-top: 0.5rem">
-              <strong>Recommended browsers to download:</strong> Brave or Google
-              Chrome. You may encounter issues when downloading from Microsoft
-              Edge.
+            <p class="section-desc" data-paid>
+              No account and no subscription. Install InterviewNote, buy a pass,
+              then paste the code you get into the app. Each pass works on one
+              computer.
             </p>
           </div>
 
-          <div class="download-grid">
-            <article class="card download-card" data-os="windows">
-              <div class="card-head">
-                <h3>Windows</h3>
-                <span class="tag tag-mint">Windows 10 / 11 (x64)</span>
-              </div>
-              <p>
-                Full desktop overlay with Windows Native Speech fallback and
-                screen-capture isolation.
-              </p>
-              <div class="download-links">
-                <a
-                  class="btn btn-primary btn-block"
-                  data-artifact="win-installer"
-                  href="#downloads"
-                >
-                  Download Installer (.exe)
-                </a>
-              </div>
-            </article>
-
-            <article class="card download-card is-coming-soon" data-os="macos">
-              <div class="card-head">
-                <h3>macOS</h3>
-                <span class="tag tag-sky">Available soon</span>
-              </div>
-              <p>
-                Native <code>.dmg</code> packages for Apple Silicon
-                (<code>arm64</code>) and Intel (<code>x64</code>) Macs will be
-                available soon.
-              </p>
-              <div class="download-links">
-                <button
-                  type="button"
-                  class="btn btn-secondary btn-block"
-                  disabled
-                >
-                  Apple Silicon (.dmg) — Available soon
-                </button>
-                <button
-                  type="button"
-                  class="btn btn-secondary btn-block"
-                  disabled
-                >
-                  Intel Mac (.dmg) — Available soon
-                </button>
-              </div>
-            </article>
-
-            <article class="card download-card is-coming-soon" data-os="linux">
-              <div class="card-head">
-                <h3>Linux</h3>
-                <span class="tag tag-sand">Available soon</span>
-              </div>
-              <p>
-                Self-contained <code>.AppImage</code> for x86_64 Linux
-                distributions will be available soon.
-              </p>
-              <div class="download-links">
-                <button
-                  type="button"
-                  class="btn btn-secondary btn-block"
-                  disabled
-                >
-                  Linux (.AppImage) — Available soon
-                </button>
-              </div>
-            </article>
-          </div>
-
-          <aside
-            class="smartscreen-note"
-            aria-label="Windows SmartScreen installation note"
-          >
-            <div class="smartscreen-head">
-              <span class="tag tag-yellow">Windows tip</span>
-              <p>
-                If Windows shows
-                <strong>&ldquo;Windows protected your PC&rdquo;</strong> when
-                opening the <code>.exe</code>, follow these two steps:
-              </p>
+          <article class="offer" data-free>
+            <div class="offer-lights" aria-hidden="true"></div>
+            <div class="offer-snow" aria-hidden="true"></div>
+            <div class="offer-copy">
+              <p class="gift-tag" data-gift>&#127873; Our gift to you</p>
+              <h3>Everything unlocked</h3>
+              <p class="offer-price">Free</p>
+              <p class="offer-small">For everyone. Unlimited use.</p>
+              <ul class="offer-list">
+                <li>No time limit and unlimited sessions</li>
+                <li>Live answers while you listen</li>
+                <li>Coding help from your screen</li>
+                <li>Notes when the call ends</li>
+              </ul>
+              <a class="btn btn-large offer-btn" href="#downloads"
+                >Get it free for Windows</a
+              >
+              <p class="offer-small">No payment. No account. No pass code.</p>
+              <button type="button" class="offer-pause" id="offer-pause">Pause snow</button>
             </div>
+            <div class="offer-art" aria-hidden="true">
+              <img src="./assets/app/suggest.webp" width="1280" height="1200" loading="lazy" alt="" />
+              <svg class="offer-gift" viewBox="0 0 120 120" width="120" height="120">
+                <rect x="16" y="52" width="88" height="58" rx="8" fill="#dc2626" />
+                <rect x="10" y="36" width="100" height="24" rx="7" fill="#ef4444" />
+                <path d="M52 36h16v74H52z" fill="#fde047" />
+                <path
+                  d="M60 36C44 36 28 30 32 18s24-2 28 18c4-20 24-30 28-18s-12 18-28 18z"
+                  fill="none"
+                  stroke="#fde047"
+                  stroke-width="8"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </div>
+          </article>
+
+          <div class="feature-grid" id="pricing-grid" data-paid>
+            <article class="card">
+              <h3>Free trial</h3>
+              <p class="price">Free</p>
+              <p>20 minutes of full access on first use</p>
+              <a class="btn btn-primary btn-block" href="#downloads"
+                >Download</a
+              >
+            </article>
+          </div>
+          <p class="hero-meta" id="pricing-status" role="status">
+          </p>
+          <p class="hero-meta" id="payment-status" role="status"></p>
+          <p class="hero-meta" id="currency-note" data-paid hidden>
+            <button type="button" class="link-btn" id="currency-btn"></button>
+          </p>
+          <label class="hero-meta terms-check" for="terms-agree" data-paid>
+            <input type="checkbox" id="terms-agree" />
+            <span>
+              By buying a pass you agree to the
+              <a href="./terms.html">Terms</a> and
+              <a href="./privacy.html">Privacy Policy</a>. Passes are
+              <a href="./delivery.html">delivered digitally</a>.
+            </span>
+          </label>
+          <p class="hero-meta" data-paid>
+            <a href="./payment-guide.html"
+              >How payment and code recovery work</a
+            >, or <a href="#setup-video">watch the video</a>
+          </p>
+          <p class="hero-meta" id="last-pass-note" hidden>
+            Bought a pass in this browser?
+            <button type="button" class="link-btn" id="last-pass-btn">
+              Show my last code
+            </button>
+          </p>
+          <p class="hero-meta">
+            Already paid and lost your code?
+            <button type="button" class="link-btn" id="open-recover-btn">
+              Recover your code
+            </button>
+          </p>
+        </div>
+      </section>
+
+      <section id="apps" class="section">
+        <div class="container">
+          <h2>Use it with the call app you have</h2>
+          <p class="section-desc">
+            It listens to your computer&rsquo;s sound and your microphone, so
+            there is nothing to add to the call.
+          </p>
+          <ul class="chips plain-list">
+            <li>Zoom</li>
+            <li>Google Meet</li>
+            <li>Microsoft Teams</li>
+            <li>Webex</li>
+            <li>Slack</li>
+            <li>Discord</li>
+            <li>Any call in your browser</li>
+          </ul>
+          <p class="hero-meta">
+            Try a short test call before one that matters.
+          </p>
+        </div>
+      </section>
+
+      <section id="downloads" class="section">
+        <div class="container narrow-col">
+          <h2>Download InterviewNote</h2>
+          <article class="card download-card" data-os="windows">
+            <div>
+              <h3>Windows 10 or 11</h3>
+              <p>64-bit. macOS and Linux are coming soon.</p>
+            </div>
+            <button
+              type="button"
+              class="btn btn-primary"
+              data-artifact="win-installer"
+            >
+              Download
+            </button>
+          </article>
+          <p class="hero-meta">
+            Use Chrome or Brave to download. Microsoft Edge may block the file.
+          </p>
+
+          <details>
+            <summary>
+              Windows says &ldquo;Windows protected your PC&rdquo;
+            </summary>
+            <p>
+              Click <strong>More info</strong>, then
+              <strong>Run anyway</strong>. Only do this for the file you
+              downloaded from this website.
+            </p>
             <div class="smartscreen-steps">
               <figure class="smartscreen-step">
                 <figcaption>
@@ -267,157 +787,189 @@
                 </div>
               </figure>
             </div>
-          </aside>
-        </div>
-      </section>
-
-      <section id="pricing" class="section">
-        <div class="container">
-          <div class="section-head">
-            <p class="eyebrow">Pricing</p>
-            <h2>Try it free, then pick a pass</h2>
-            <p class="section-desc">
-              No account and no subscription. Install InterviewNote, buy a pass,
-              then paste the code you get into the app. Each pass works on one
-              computer.
+          </details>
+          <details>
+            <summary>Windows 11 still blocks the app</summary>
+            <p>
+              Smart App Control may be stopping it. Turning it off lowers
+              protection for every app on your computer, so only do this if the
+              step above did not work.
             </p>
-          </div>
-
-          <div class="feature-grid" id="pricing-grid">
-            <article class="card">
-              <h3>Free trial</h3>
-              <p class="price">&#8377;0</p>
-              <p>20 minutes of full access on first use</p>
-              <a class="btn btn-primary btn-block" href="#downloads"
-                >Download</a
+            <ol>
+              <li>
+                Press the <strong>Windows</strong> key, search for
+                <strong>Windows Security</strong>, and open it.
+              </li>
+              <li>
+                Click <strong>App &amp; browser control</strong> in the left
+                menu.
+              </li>
+              <li>
+                Open <strong>Smart App Control</strong> (SmartScreen settings).
+              </li>
+              <li>
+                Select <strong>Off</strong>, then open InterviewNote again.
+              </li>
+            </ol>
+            <figure class="smartscreen-step">
+              <a
+                href="./assets/guide/smart-app-control.png"
+                target="_blank"
+                rel="noopener"
               >
-            </article>
-          </div>
-          <p class="hero-meta" id="pricing-status" role="status">
-            Loading plans&hellip;
-          </p>
-          <p class="hero-meta">
-            By buying a pass you agree to the <a href="./terms.html">Terms</a>
-            and <a href="./privacy.html">Privacy Policy</a>. Passes are
-            <a href="./delivery.html">delivered digitally</a>.
-          </p>
-          <p class="hero-meta">
-            <a href="./payment-guide.html">How payment and code recovery work</a>
-          </p>
-          <p class="hero-meta" id="last-pass-note" hidden>
-            Bought a pass in this browser?
-            <button type="button" class="link-btn" id="last-pass-btn">
-              Show my last code
-            </button>
-          </p>
-          <p class="hero-meta">
-            Already paid and lost your code?
-            <button type="button" class="link-btn" id="open-recover-btn">
-              Recover your code
-            </button>
-          </p>
+                <img
+                  src="./assets/guide/smart-app-control.png"
+                  alt="Windows Security showing steps to open App &amp; browser control, go to Smart App Control, and switch it Off"
+                  loading="lazy"
+                />
+              </a>
+              <figcaption>
+                Windows Security &rarr; App &amp; browser control &rarr; Smart
+                App Control &rarr; <strong>Off</strong>
+              </figcaption>
+            </figure>
+          </details>
         </div>
       </section>
 
-      <section id="features" class="section">
-        <div class="container">
-          <div class="section-head">
-            <p class="eyebrow">Capabilities</p>
-            <h2>Built for focus, speed, and technical clarity</h2>
-          </div>
-
-          <div class="feature-grid">
-            <article class="card feature-card">
-              <span class="tag tag-mint">Audio</span>
-              <h3>Live Speech Transcription</h3>
-              <p>
-                Dual-channel microphone and system audio capture at 16 kHz with
-                AssemblyAI streaming or offline Windows Native Speech.
-              </p>
-            </article>
-            <article class="card feature-card">
-              <span class="tag tag-sky">Companion</span>
-              <h3>Interview Q&amp;A Window</h3>
-              <p>
-                Switch between Flashcard and Teleprompter views with pinned
-                Time/Space complexity, pitfalls, and translation across Python,
-                Java, C++, TypeScript, and Go.
-              </p>
-            </article>
-            <article class="card feature-card">
-              <span class="tag tag-yellow">Vision</span>
-              <h3>Screen Context &amp; OCR</h3>
-              <p>
-                Capture diagrams, prompts, or error logs selectively—combining
-                local OCR with multimodal AI reasoning and <code>/btw</code>
-                side-questions.
-              </p>
-            </article>
-            <article class="card feature-card">
-              <span class="tag tag-sand">Privacy</span>
-              <h3>Local-First Security</h3>
-              <p>
-                API keys are encrypted at rest via Electron
-                <code>safeStorage</code>, with optional screen-share isolation
-                and click-through pass-through mode.
-              </p>
-            </article>
-          </div>
+      <section id="questions" class="section" aria-labelledby="faq-title">
+        <div class="container narrow-col">
+          <h2 id="faq-title">Questions</h2>
+          <details>
+            <summary>Does it work with Zoom, Meet and Teams?</summary>
+            <p>
+              Yes. It listens to your computer&rsquo;s sound and your
+              microphone, so it does not depend on one call app.
+            </p>
+          </details>
+          <details>
+            <summary>What do I need?</summary>
+            <p>
+              Windows 10 or 11 (64-bit), an internet connection, and Google
+              Chrome or Microsoft Edge installed, which the app uses to turn
+              speech into text. You also connect an AI service once. The
+              <a href="./guide.html#setup">setup guide</a> walks you through it.
+            </p>
+          </details>
+          <details>
+            <summary>Can other people see it when I share my screen?</summary>
+            <p>
+              It is set to stay out of shared screens and works that way in most
+              call apps. Not every recording tool respects this, so do a test
+              share first.
+            </p>
+          </details>
+          <details>
+            <summary>Which languages does it understand?</summary>
+            <p>
+              Speech in English, Hindi and Hinglish. For code, choose any
+              programming language in Settings, and switch an answer between
+              Python, Java, C++, TypeScript and Go.
+            </p>
+          </details>
+          <details>
+            <summary>Which AI does it use?</summary>
+            <p>
+              The one you choose: Antigravity, OpenCode, Gemini, Codex, Claude
+              Code, any OpenAI-compatible service, or Ollama for models on your
+              own computer. On Auto it picks the fastest one that works.
+            </p>
+          </details>
+          <details>
+            <summary>Are the answers always right?</summary>
+            <p>
+              No. AI can be wrong, and speech can be misheard. Use the answer as
+              a starting point and check it. We do not promise any interview
+              result.
+            </p>
+          </details>
+          <details>
+            <summary>Where does my audio go?</summary>
+            <p>
+              While listening is on, Chrome or Edge sends the audio to Google or
+              Microsoft to turn it into text. Your question then goes to the AI
+              service you chose. The
+              <a href="./privacy.html">privacy policy</a> has the details.
+            </p>
+          </details>
+          <details>
+            <summary>Can I use it in a real interview?</summary>
+            <p>
+              Ask first. Many companies do not allow AI help in interviews. It
+              is made for practice, study and meetings where notes and AI are
+              allowed.
+            </p>
+          </details>
+          <details data-free>
+            <summary>Is it really free?</summary>
+            <p>
+              Yes, for everyone. You get every feature with no time limit, and
+              you do not need a payment, an account or a pass code. If you
+              connect your own paid AI account, that provider may charge you.
+            </p>
+          </details>
+          <details data-paid>
+            <summary>What happens after the free 20 minutes?</summary>
+            <p>
+              The app locks until you add a pass. Buy one above, copy the code
+              and paste it into the app. Nothing renews by itself.
+            </p>
+          </details>
         </div>
       </section>
 
-      <section id="shortcuts" class="section">
+      <section class="section closing">
         <div class="container">
-          <div class="section-head">
-            <p class="eyebrow">Keyboard-First</p>
-            <h2>Global shortcuts that never steal focus</h2>
-          </div>
-
-          <div class="shortcut-grid">
-            <div class="shortcut-item">
-              <kbd>Alt+Shift+G</kbd>
-              <span>Generate Suggest talking points</span>
-            </div>
-            <div class="shortcut-item">
-              <kbd>Alt+Shift+N</kbd>
-              <span>Create structured Notes</span>
-            </div>
-            <div class="shortcut-item">
-              <kbd>Alt+Shift+I</kbd>
-              <span>Extract actionable Insights</span>
-            </div>
-            <div class="shortcut-item">
-              <kbd>Alt+Shift+Q</kbd>
-              <span>Open Interview Q&amp;A Companion</span>
-            </div>
-            <div class="shortcut-item">
-              <kbd>Alt+Shift+S</kbd>
-              <span>Capture selective Screen Context</span>
-            </div>
-            <div class="shortcut-item">
-              <kbd>Alt+Shift+A</kbd>
-              <span>Ask AI on current context</span>
-            </div>
-            <div class="shortcut-item">
-              <kbd>Alt+Shift+P</kbd>
-              <span>Toggle click-through pass-through</span>
-            </div>
-            <div class="shortcut-item">
-              <kbd>Alt+Shift+D</kbd>
-              <span>Dock overlay to slim top bar</span>
-            </div>
-          </div>
+          <h2>Ready for your next practice call?</h2>
+          <p class="section-desc">
+            Install it, press <kbd>Alt+Shift+T</kbd>, and answer your first
+            question out loud.
+          </p>
+          <a class="btn btn-primary btn-large" href="#downloads">Get InterviewNote</a>
+          <p class="hero-meta">
+            <span data-paid>Free for 20 minutes.</span>
+            <span data-free>Free, with no time limit.</span>
+            No account needed.
+          </p>
         </div>
       </section>
     </main>
 
     <footer class="site-footer">
-      <div class="container footer-inner">
-        <p>InterviewNote</p>
-        <nav class="footer-links" aria-label="Legal and help">
+      <div class="container footer-cols">
+        <div class="footer-about">
+          <a class="brand" href="#top" aria-label="InterviewNote home">
+            <img src="./assets/icon.png" alt="" width="36" height="36" class="brand-icon" />
+            <span class="brand-name">InterviewNote</span>
+          </a>
+          <p>
+            A Windows app that listens to your practice interviews and meetings,
+            suggests an answer and writes the notes.
+          </p>
+          <p>&copy; 2026 InterviewNote</p>
+        </div>
+        <nav aria-labelledby="foot-product">
+          <h2 id="foot-product">Product</h2>
+          <a href="#how">How it works</a>
+          <a href="#uses">When to use it</a>
+          <a href="#types">Question types</a>
+          <a href="#compare">Compare</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#downloads">Download</a>
+        </nav>
+        <nav aria-labelledby="foot-help">
+          <h2 id="foot-help">Help</h2>
+          <a href="./guide.html">User guide</a>
+          <a href="#videos">Video guides</a>
+          <a href="./guide.html#shortcuts">Shortcuts</a>
           <a href="./payment-guide.html">Payment guide</a>
-          <a href="./privacy.html">Privacy</a>
+          <a href="#questions">Questions</a>
+        </nav>
+        <nav aria-labelledby="foot-legal">
+          <h2 id="foot-legal">Legal</h2>
           <a href="./terms.html">Terms</a>
+          <a href="./privacy.html">Privacy</a>
+          <a href="./refunds.html">Refunds</a>
           <a href="./delivery.html">Delivery</a>
         </nav>
       </div>
@@ -455,21 +1007,22 @@
         </div>
         <p class="dialog-meta" id="pass-code-meta"></p>
         <p class="dialog-meta">
-          Save this code or take a screenshot. You can also see it again on this
-          website, in this browser.
+          Save this code or take a screenshot. Until the pass ends, you can also
+          see it again on this website, in this browser.
         </p>
       </div>
 
       <form id="pass-recover-view" hidden>
         <p class="dialog-desc">
-          Enter your Razorpay Payment ID (starts with <code>pay_</code>) to
-          retrieve your pass code.
+          Enter the Payment ID you saved with your code. It is also on your
+          Razorpay receipt (starts with <code>pay_</code>) or PayPal receipt
+          (Transaction ID).
         </p>
         <div class="recover-row">
           <input
             type="text"
             id="recover-payment-id"
-            placeholder="pay_..."
+            aria-label="Payment ID"
             required
             autocomplete="off"
           />
@@ -490,6 +1043,91 @@
           Simulate successful payment
         </button>
       </div>
+    </dialog>
+
+    <dialog
+      id="sac-dialog"
+      class="pass-dialog sac-dialog"
+      aria-labelledby="sac-dialog-title"
+      aria-describedby="sac-dialog-desc"
+    >
+      <div class="pass-dialog-head">
+        <div>
+          <span class="sac-badge">Required before installing</span>
+          <h3 id="sac-dialog-title">Turn off Smart App Control</h3>
+        </div>
+        <button
+          type="button"
+          class="dialog-close"
+          id="sac-dialog-close"
+          aria-label="Close"
+        >
+          &times;
+        </button>
+      </div>
+
+      <p class="dialog-desc" id="sac-dialog-desc">
+        Windows 11 blocks newly released installers by default. You must turn
+        off <strong>Smart App Control</strong> once before running the
+        InterviewNote installer so it opens smoothly.
+      </p>
+
+      <ol class="sac-steps">
+        <li><span>1</span>Open <strong>Windows Security &rarr; App &amp; browser control</strong></li>
+        <li><span>2</span>Click <strong>Smart App Control</strong></li>
+        <li><span>3</span>Select <strong>Off</strong></li>
+      </ol>
+
+      <figure class="sac-figure">
+        <img
+          src="./assets/guide/smart-app-control-steps.jpg"
+          width="1265"
+          height="960"
+          alt="Windows Security settings showing three steps: 1. Click App & browser control, 2. Open Smart App Control, 3. Select Off."
+        />
+      </figure>
+
+      <p class="sac-note">
+        Already turned it off (or using Windows 10)? Go ahead and download.
+      </p>
+
+      <form id="download-form">
+      <div class="consent">
+        <label>
+          <input
+            type="checkbox"
+            id="terms-check"
+            required
+            autocomplete="off"
+            aria-describedby="consent-notice"
+          />
+          <span>
+            I am 18 or older, I accept the
+            <a href="./terms.html" target="_blank" rel="noopener"
+              >Terms &amp; Conditions</a
+            >
+            and I consent to the use of my data described in the
+            <a href="./privacy.html" target="_blank" rel="noopener"
+              >Privacy Policy</a
+            >.
+          </span>
+        </label>
+      </div>
+
+      <div class="sac-actions">
+        <button type="button" class="btn btn-secondary" id="sac-cancel-btn">
+          Cancel
+        </button>
+        <button
+          type="submit"
+          class="btn btn-primary"
+          id="sac-confirm-download"
+          disabled
+        >
+          I&rsquo;ve turned it off &mdash; Download
+        </button>
+      </div>
+      </form>
     </dialog>
   </body>
 </html>

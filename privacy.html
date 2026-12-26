@@ -40,18 +40,19 @@
           <li><a href="#third">Speech and AI services</a></li>
           <li><a href="#browser">This website</a></li>
           <li><a href="#keep">How long we keep it, and your choices</a></li>
-          <li><a href="#contact">Contact</a></li>
+          <li><a href="#rights">Your rights in India</a></li>
         </ol>
       </nav>
 
       <main id="content">
         <h1>Privacy Policy</h1>
         <p class="lead">No accounts. We do not ask you for a name, email or phone number on this website or in the app. This page lists what is stored, what stays on your computer and what goes to other companies.</p>
-        <p class="hero-meta">Last updated: 19 December 2026</p>
+        <p class="hero-meta">Last updated: 26 December 2026</p>
 
         <section id="who" tabindex="-1">
           <h2>Who we are</h2>
-          <p>InterviewNote (the website and desktop app) is run by <mark class="ph">[LEGAL NAME]</mark> (&ldquo;we&rdquo;, &ldquo;us&rdquo;).</p>
+          <p>InterviewNote (the website and desktop app) is called &ldquo;we&rdquo; and &ldquo;us&rdquo; on this page. This policy is also our notice under India&rsquo;s Digital Personal Data Protection Act, 2023 (DPDP Act).</p>
+          <p>We use your data with the consent you give before downloading, and only for the purposes listed here. We do not sell it or use it for advertising.</p>
         </section>
 
         <section id="stored" tabindex="-1">
@@ -62,20 +63,20 @@
               <tbody>
                 <tr><td>Device ID</td><td>A one-way hash of your computer&rsquo;s machine ID. The raw machine ID is not sent. If it cannot be read, a random ID is used.</td><td>Free trial, tying a pass to one computer, blocking abuse</td></tr>
                 <tr><td>Trial</td><td>When the trial on that device ID started and ends</td><td>One trial per computer</td></tr>
-                <tr><td>Last contact</td><td>When a computer that started a trial last contacted us</td><td>Usage counts</td></tr>
-                <tr><td>Order</td><td>Razorpay order ID and payment ID, pass type, amount, dates, your pass code and, once used, the device ID</td><td>Delivering, checking and recovering your pass; accounting</td></tr>
+                <tr><td>Last contact</td><td>When a computer that started a trial or used free access last contacted us</td><td>Usage counts</td></tr>
+                <tr><td>Order</td><td>Order ID and payment ID from the payment provider, pass type, amount and currency, dates, your pass code and, once used, the device ID</td><td>Delivering, checking and recovering your pass; accounting</td></tr>
                 <tr><td>Block list</td><td>Device ID and the reason, only if a computer is blocked</td><td>Stopping abuse</td></tr>
               </tbody>
             </table>
           </div>
           <p>When the app starts it also sends its version number and operating system (Windows, macOS or Linux) to check for required updates. These are not stored in our database.</p>
-          <p>The website and server run on Cloudflare. Like any host, Cloudflare processes your IP address to deliver pages, and we use it to limit repeated requests. We do not save IP addresses in our database.</p>
+          <p>The website and server run on Cloudflare. Like any host, Cloudflare processes your IP address to deliver pages, and we use it to limit repeated requests. We do not save visitors&rsquo; IP addresses in our database.</p>
         </section>
 
         <section id="payments" tabindex="-1">
           <h2>Payments</h2>
-          <p>Payments are handled by <a href="https://razorpay.com/privacy/">Razorpay</a>. Razorpay asks for the details it needs, such as your phone number, email address and card, UPI or bank details. We never receive your card, UPI PIN or bank login.</p>
-          <p>Our database keeps only the order and payment IDs described above. Razorpay&rsquo;s records of a payment, which can include your email and phone number, are visible to us in our Razorpay dashboard.</p>
+          <p>Payments are handled by <a href="https://razorpay.com/privacy/">Razorpay</a> or, outside India, by <a href="https://www.paypal.com/privacy">PayPal</a> or <a href="https://stripe.com/privacy">Stripe</a>, whichever opens when you press Buy. The provider asks for the details it needs, such as your name, email address, phone number, billing address and card, UPI or bank details. We never receive your card, UPI PIN or bank login.</p>
+          <p>Our database keeps only the order and payment IDs described above. The provider&rsquo;s records of a payment, which can include your name, email, phone number and billing address, are visible to us in our account there.</p>
         </section>
 
         <section id="app" tabindex="-1">
@@ -85,8 +86,10 @@
 
         <section id="third" tabindex="-1">
           <h2>Speech and AI services</h2>
-          <p><strong>Transcription runs on your computer</strong> when the offline voice model is installed. The model is downloaded once from Hugging Face. If you add an AssemblyAI API key and the offline model is not installed or cannot start, your audio is sent to <a href="https://www.assemblyai.com/legal/privacy-policy">AssemblyAI</a> for transcription. Without either, Windows&rsquo; built-in speech recognition is used.</p>
+          <p><strong>Transcription uses an outside service.</strong> While transcription is on, audio from your microphone, your computer, or both is passed to the speech recognition in Google Chrome or, if Chrome is not installed, Microsoft Edge. The browser sends that audio to its maker (<a href="https://policies.google.com/privacy">Google</a> or <a href="https://privacy.microsoft.com/privacystatement">Microsoft</a>) to turn it into text. If you set up a backup speech service with your own API key in Settings, audio is sent to that service when the browser cannot be used.</p>
           <p><strong>AI answers usually use outside services.</strong> When you ask for an answer, your question and the context you include (such as transcript text and screenshots) are sent to the AI provider in use. Depending on your settings this can be Google (Gemini or Antigravity), OpenCode and the model it routes to (including free models used by the automatic setting), an OpenAI-compatible service you choose, OpenAI Codex or Anthropic Claude Code. With Ollama and a local model, this stays on your computer.</p>
+          <p><strong>Free OpenCode models.</strong> Some free models keep what you send and use it to improve their models. <a href="https://opencode.ai/docs/zen/">OpenCode lists which ones</a>.</p>
+          <p>These services, and Cloudflare, may process data outside India.</p>
           <p>Those companies handle the data under their own terms and privacy policies. Do not include anything you are not allowed to share with them.</p>
           <p>If you turn on the optional mobile companion, the app serves your session to devices on your network that have its access token. It is off by default.</p>
         </section>
@@ -95,25 +98,33 @@
           <h2>This website</h2>
           <p>We set no advertising or analytics cookies. The home page saves your last pass (code, end date and payment ID) and recent unfinished orders in your browser&rsquo;s local storage, so you can get a code back. Clearing your browser data removes them.</p>
           <p>Pages load fonts from Google Fonts, and the home page loads Razorpay&rsquo;s checkout script. Those companies see your IP address, and Razorpay may set its own cookies.</p>
+          <p><strong>Help assistant.</strong> If you ask the assistant on this website a question, our server removes details it recognises, such as email addresses, phone numbers and payment IDs, and sends the question to an outside AI gateway hosted on Render. The gateway passes it to OpenCode and the AI model it picks. These are free models, and some keep what they receive and use it to improve their models. We do not store your questions or the answers. Please leave out personal, payment and confidential details.</p>
         </section>
 
         <section id="keep" tabindex="-1">
           <h2>How long we keep it, and your choices</h2>
-          <p>Trial, order and block records are not deleted automatically. Trial records stop the free trial being restarted, and order records are needed for passes and accounts.</p>
-          <p>Retention period: <mark class="ph">[RETENTION PERIOD]</mark></p>
-          <p>You can ask to see, correct or delete data linked to you by writing to <mark class="ph">[CONTACT EMAIL]</mark> with your payment ID. We may have to keep records the law requires.</p>
+          <p>Unpaid orders and last contact times are deleted automatically once they are more than 30 days old. Trial, paid order and block records are not deleted automatically. Trial records stop the free trial being restarted, and paid order records are needed for passes and accounts.</p>
+          <p><strong>On our server:</strong> trial, paid order and block records are kept until you ask us to delete them. Uninstalling the app does not delete them.</p>
+          <p><strong>On your computer:</strong> the Microsoft Store version removes its own data when you uninstall it. The version downloaded from this website leaves its data in the <code>scorpion</code> folder inside your app data folder until you delete it.</p>
           <p>If this policy changes, the new version appears on this page with a new date.</p>
         </section>
 
-        <section id="contact" tabindex="-1">
-          <h2>Contact</h2>
-          <p>Questions or complaints about privacy:</p>
+        <section id="rights" tabindex="-1">
+          <h2>Your rights in India</h2>
+          <p>Under the DPDP Act you can:</p>
           <ul>
-            <li>Legal name: <mark class="ph">[LEGAL NAME]</mark></li>
-            <li>Address: <mark class="ph">[BUSINESS ADDRESS]</mark></li>
-            <li>Email: <mark class="ph">[CONTACT EMAIL]</mark></li>
+            <li>ask for a summary of your personal data, what we do with it and who we shared it with;</li>
+            <li>ask us to correct, complete, update or erase it, unless the law requires us to keep it;</li>
+            <li>withdraw your consent;</li>
+            <li>name someone to use these rights for you if you die or cannot act;</li>
+            <li>raise a grievance with us, which we will answer within 90 days of receiving it.</li>
           </ul>
+          <p><strong>To withdraw consent</strong>, stop using the app and uninstall it. That stops any further collection, but does not undo earlier use or erase records already on our server. To stop only audio being sent, turn transcription off.</p>
+          <p><strong>To make a request</strong>, have your payment ID ready if you bought a pass, because we do not know your name. A contact address for requests and grievances will be added to this section.</p>
+          <p>If we do not resolve your grievance, you can complain to the Data Protection Board of India once its complaint process applies.</p>
+          <p>The app is for adults. We do not knowingly collect data from anyone under 18. If a data breach affects you, we will tell you and the Board as the law requires.</p>
         </section>
+
       </main>
     </div>
 
@@ -125,10 +136,12 @@
           <a href="./privacy.html">Privacy</a>
           <a href="./terms.html">Terms</a>
           <a href="./delivery.html">Delivery</a>
+          <a href="./refunds.html">Refunds</a>
         </nav>
       </div>
     </footer>
 
     <script src="./doc.js"></script>
+    <script defer src="./chat.js"></script>
   </body>
 </html>
